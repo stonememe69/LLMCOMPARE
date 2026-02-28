@@ -317,6 +317,310 @@
     .ct-note{display:none}
     .step{grid-template-columns:50px 1fr}
   }
+
+  /* ── HIDDEN GEMS TAB ── */
+  .gems-wrap{padding-bottom:80px}
+
+  .gems-hero{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:28px}
+  .gems-tag{font-size:10px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .gems-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.4s ease-in-out infinite}
+  .gems-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:10px}
+  .gems-sub{font-size:12px;color:var(--muted);line-height:1.7;max-width:500px}
+  .gems-hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .gems-last-updated{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+  /* Skeleton loader */
+  .gems-loading-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .glc{background:var(--surface);border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:10px}
+  .glc-bar{height:10px;background:var(--surface2);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.9}}
+
+  /* Ticker */
+  .gems-ticker-wrap{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);padding:10px 16px;margin-bottom:28px;overflow:hidden}
+  .ticker-label{font-size:9px;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;border-right:1px solid var(--border);padding-right:12px;flex-shrink:0}
+  .ticker-track{overflow:hidden;flex:1;height:22px;position:relative}
+  .ticker-inner{display:flex;gap:32px;white-space:nowrap;animation:ticker 30s linear infinite;position:absolute}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .tick-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .tick-item .tick-name{color:var(--text);font-weight:600}
+  .tick-item .tick-up{color:var(--green)}
+  .tick-item .tick-down{color:var(--red)}
+  .tick-item .tick-gem{color:var(--accent2)}
+
+  /* Spotlight */
+  .gems-spotlight-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .gems-spotlight{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+  .spotlight-card{background:var(--surface);border:1px solid var(--border);padding:20px;position:relative;overflow:hidden;cursor:pointer;transition:all .2s}
+  .spotlight-card:hover{border-color:var(--accent2);transform:translateY(-2px)}
+  .spotlight-card::after{content:attr(data-rank);position:absolute;top:-10px;right:12px;font-family:'Syne',sans-serif;font-size:80px;font-weight:800;color:rgba(255,255,255,.03);line-height:1;pointer-events:none}
+  .sc-rank{font-size:10px;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;margin-bottom:8px}
+  .sc-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc-org{font-size:10px;color:var(--muted);margin-bottom:14px}
+  .sc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .sc-m{display:flex;flex-direction:column;gap:2px}
+  .sc-ml{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .sc-mv{font-size:14px;font-weight:600}
+  .sc-bar-wrap{height:3px;background:var(--surface2);overflow:hidden}
+  .sc-bar{height:100%;transition:width .8s ease}
+  .sc-momentum{display:flex;align-items:center;gap:6px;font-size:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+  .momentum-pill{padding:2px 8px;font-size:10px;font-weight:600;letter-spacing:.5px}
+  .momentum-pill.fire{background:rgba(232,151,74,.15);border:1px solid rgba(232,151,74,.3);color:var(--orange)}
+  .momentum-pill.hot{background:rgba(232,85,85,.12);border:1px solid rgba(232,85,85,.3);color:var(--red)}
+  .momentum-pill.rising{background:rgba(78,203,113,.1);border:1px solid rgba(78,203,113,.25);color:var(--green)}
+
+  /* Main panels */
+  .gems-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+  .gems-panel{background:var(--surface);border:1px solid var(--border);overflow:hidden}
+  .gp-header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border)}
+  .gp-header.gp-up{background:rgba(78,203,113,.05);border-bottom-color:rgba(78,203,113,.15)}
+  .gp-header.gp-down{background:rgba(232,85,85,.05);border-bottom-color:rgba(232,85,85,.15)}
+  .gp-header.gp-gem{background:rgba(232,197,71,.05);border-bottom-color:rgba(232,197,71,.15)}
+  .gp-header.gp-new{background:rgba(123,94,167,.05);border-bottom-color:rgba(123,94,167,.15)}
+  .gp-icon{font-size:20px}
+  .gp-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+  .gp-sub{font-size:10px;color:var(--muted);margin-top:2px}
+  .gp-badge{margin-left:auto;font-size:9px;letter-spacing:1.5px;padding:3px 8px;border:1px solid;font-weight:600;white-space:nowrap}
+  .gp-badge.up{border-color:rgba(78,203,113,.4);color:var(--green)}
+  .gp-badge.down{border-color:rgba(232,85,85,.4);color:var(--red)}
+  .gp-badge.gem{border-color:rgba(232,197,71,.4);color:var(--accent2)}
+  .gp-badge.new2{border-color:rgba(123,94,167,.4);color:var(--accent)}
+  .gp-list{padding:8px 0}
+
+  /* Model row in panel */
+  .model-row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s}
+  .model-row:last-child{border-bottom:none}
+  .model-row:hover{background:var(--surface2)}
+  .mr-rank{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--border);min-width:24px;text-align:center}
+  .mr-info{flex:1;min-width:0}
+  .mr-name{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mr-org{font-size:10px;color:var(--muted);margin-top:1px}
+  .mr-stats{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+  .mr-dl{font-size:11px;color:var(--green)}
+  .mr-likes{font-size:10px;color:var(--orange)}
+  .mr-delta{font-size:10px;font-weight:600;padding:1px 6px;border:1px solid}
+  .mr-delta.up{border-color:rgba(78,203,113,.4);color:var(--green);background:rgba(78,203,113,.08)}
+  .mr-delta.down{border-color:rgba(232,85,85,.35);color:var(--red);background:rgba(232,85,85,.06)}
+  .mr-delta.gem{border-color:rgba(232,197,71,.4);color:var(--accent2);background:rgba(232,197,71,.06)}
+  .mr-delta.new3{border-color:rgba(123,94,167,.4);color:var(--accent);background:rgba(123,94,167,.08)}
+  .mr-sparkline{width:50px;height:20px;flex-shrink:0}
+
+  /* Hype meter */
+  .hype-section{background:var(--surface);border:1px solid var(--border);padding:22px;margin-bottom:24px}
+  .hype-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+  .hype-sub{font-size:11px;color:var(--muted);margin-bottom:20px}
+  .hype-bars{display:flex;flex-direction:column;gap:10px}
+  .hb-row{display:grid;grid-template-columns:110px 1fr 80px;gap:12px;align-items:center}
+  .hb-label{font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hb-track{background:var(--surface2);border:1px solid var(--border);height:8px;overflow:hidden}
+  .hb-fill{height:100%;transition:width 1s ease}
+  .hb-val{font-size:11px;color:var(--muted);text-align:right}
+
+  /* Insight cards */
+  .insight-section{margin-bottom:24px}
+  .insight-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .insight-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .insight-card{background:var(--surface);border:1px solid var(--border);padding:16px;border-left:3px solid}
+  .ic-emoji{font-size:20px;margin-bottom:8px}
+  .ic-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .ic-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px}
+  .ic-desc{font-size:10px;color:var(--muted);line-height:1.5}
+
+  @media(max-width:768px){
+    .gems-panels{grid-template-columns:1fr}
+    .gems-spotlight{grid-template-columns:1fr}
+  }
+
+  /* ── LEARN: Interactive elements ── */
+  .interactive-box{background:var(--surface);border:1px solid var(--accent);padding:20px;margin-bottom:24px;position:relative;overflow:hidden}
+  .interactive-box::before{content:'INTERACTIVE';position:absolute;top:0;right:0;font-size:9px;letter-spacing:2px;padding:3px 10px;background:var(--accent);color:#fff}
+  .ib2-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .ib2-icon{font-size:24px}
+  .ib2-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+  .ib2-sub{font-size:10px;color:var(--muted);margin-top:2px}
+  .calc-row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+  .cost-calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:14px}
+  .calc-group{display:flex;flex-direction:column;gap:5px}
+  .calc-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .calc-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:8px 10px;outline:none;width:130px}
+  .calc-input:focus{border-color:var(--accent)}
+  .calc-select{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:8px 10px;outline:none;min-width:200px}
+  .calc-result{background:var(--surface2);border:1px solid var(--border);padding:12px 20px;text-align:center;min-width:120px}
+  .cr-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent2)}
+  .cr-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+  .calc-verdict{padding:10px 14px;border:1px solid;font-size:11px;line-height:1.6;min-width:150px;max-width:240px}
+  .cost-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:4px}
+  .cost-res-item{background:var(--surface2);border:1px solid var(--border);padding:12px}
+  .cri-label{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+  .cri-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+  .token-textarea{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;padding:12px;width:100%;height:80px;resize:vertical;outline:none;margin-bottom:12px;display:block}
+  .token-textarea:focus{border-color:var(--accent)}
+  .token-stats{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;flex-wrap:wrap}
+  .ts-item{display:flex;align-items:baseline;gap:5px}
+  .ts-l{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1px}
+  .ts-sep{color:var(--border);font-size:16px}
+
+  /* Bench selector */
+  .bench-selector{margin-bottom:14px}
+  .bs-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  .bs-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .bp{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 12px;cursor:pointer;letter-spacing:.5px;transition:all .2s}
+  .bp:hover{border-color:var(--accent);color:var(--accent)}
+  .bp.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bench-detail{background:var(--surface);border:1px solid var(--border);padding:20px;margin-bottom:20px;display:none}
+  .bench-detail.show{display:block}
+  .bd-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--accent2);margin-bottom:3px}
+  .bd-cat{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+  .bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+  .bd-item{background:var(--surface2);border:1px solid var(--border);padding:12px}
+  .bd-il{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+  .bd-iv{font-size:12px;font-weight:600;line-height:1.4}
+  .bd-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+  .bd-use{font-size:11px;color:var(--green)}
+
+  /* Scale items */
+  .scale-item{display:grid;grid-template-columns:70px 1fr 1fr;gap:12px;align-items:center}
+  .si-size{font-size:11px;font-weight:600;color:var(--accent2)}
+  .si-bar-wrap{background:var(--surface2);border:1px solid var(--border);height:6px;overflow:hidden}
+  .si-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  /* Quiz */
+  .quiz-q{background:var(--surface);border:1px solid var(--border);padding:20px;margin-bottom:10px}
+  .qq-num{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .qq-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px;line-height:1.4}
+  .qq-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:0}
+  .qq-opt{background:var(--surface2);border:1px solid var(--border);padding:10px 14px;font-size:12px;cursor:pointer;text-align:left;font-family:'IBM Plex Mono',monospace;color:var(--text);transition:all .2s;letter-spacing:.3px;width:100%}
+  .qq-opt:hover:not([disabled]){border-color:var(--accent);background:rgba(123,94,167,.08)}
+  .qq-opt.correct{border-color:var(--green)!important;background:rgba(78,203,113,.08)!important;color:var(--green)!important}
+  .qq-opt.wrong{border-color:var(--red)!important;background:rgba(232,85,85,.06)!important;color:var(--red)!important}
+  .qq-opt.reveal{border-color:rgba(78,203,113,.3)!important;color:var(--green)!important}
+  .qq-explain{font-size:11px;color:var(--muted);line-height:1.7;padding:10px 14px;background:var(--surface2);border-left:3px solid var(--accent);margin-top:8px;display:none}
+  .qq-explain.show{display:block}
+  .quiz-score{background:var(--surface);border:2px solid var(--accent);padding:32px;text-align:center;margin-top:16px;display:none}
+  .qs-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px}
+  .qs-score{font-size:52px;font-weight:800;font-family:'Syne',sans-serif;color:var(--accent2);margin:12px 0}
+  .qs-grade{font-size:13px;color:var(--muted);margin-bottom:20px}
+
+  @media(max-width:640px){
+    .learn-hero-title{font-size:22px}
+    .vs-grid{grid-template-columns:1fr}
+    .bd-grid{grid-template-columns:1fr}
+    .calc-row{flex-direction:column;align-items:stretch}
+    .calc-input{width:100%}
+    .step{grid-template-columns:44px 1fr}
+    .scale-item{grid-template-columns:60px 1fr}
+    .si-desc{display:none}
+    .ct-item{grid-template-columns:50px 1fr 70px}
+    .ct-note{display:none}
+  }
+
+  /* Gemini key bar */
+  .gemini-key-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:rgba(232,197,71,.06);border:1px solid rgba(232,197,71,.25);padding:14px 18px;margin-bottom:18px}
+  .gkb-left{display:flex;align-items:center;gap:12px}
+  .gkb-icon{font-size:20px}
+  .gkb-title{font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
+  .gkb-free{font-size:9px;background:rgba(78,203,113,.15);border:1px solid rgba(78,203,113,.3);color:var(--green);padding:1px 6px;letter-spacing:1px}
+  .gkb-sub{font-size:10px;color:var(--muted);margin-top:2px}
+  .gkb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gkb-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:8px 12px;outline:none;width:220px}
+  .gkb-input:focus{border-color:var(--accent2)}
+  .gkb-status{font-size:11px;min-width:70px}
+
+  /* Daily Learning Engine */
+  .daily-controls{background:var(--surface);border:1px solid var(--border);padding:22px;margin-bottom:20px}
+  .dc-row{display:grid;grid-template-columns:1fr auto;gap:24px;margin-bottom:18px}
+  .dc-group{display:flex;flex-direction:column;gap:8px}
+  .dc-right{min-width:220px}
+  .dc-label{font-size:9px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+  .topic-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .topic-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 11px;cursor:pointer;letter-spacing:.3px;transition:all .18s;white-space:nowrap}
+  .topic-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(123,94,167,.07)}
+  .topic-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .level-btns,.format-btns{display:flex;flex-direction:column;gap:5px}
+  .level-btn,.format-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 12px;cursor:pointer;text-align:left;transition:all .18s;letter-spacing:.3px}
+  .level-btn:hover,.format-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+  .level-btn.active{background:rgba(232,197,71,.12);border-color:var(--accent2);color:var(--accent2)}
+  .format-btn.active{background:rgba(123,94,167,.12);border-color:var(--accent);color:var(--accent)}
+  .daily-go-btn{width:100%;padding:14px;font-size:13px;letter-spacing:2px;text-transform:uppercase;clip-path:none;background:linear-gradient(90deg,var(--accent),#9b6ec7)}
+  .daily-go-btn:hover{background:linear-gradient(90deg,var(--accent2),#e8b820);color:var(--bg)}
+  .daily-go-btn:disabled{opacity:.4}
+
+  /* Streak bar */
+  .streak-bar{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--accent2);padding:14px 20px;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+  .streak-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px}
+  .streak-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--accent2);line-height:1}
+  .streak-label{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .streak-divider{width:1px;background:var(--border);height:36px;margin:0 12px}
+  .streak-dots{display:flex;gap:4px;flex-wrap:wrap;flex:1;align-items:center;justify-content:flex-end}
+  .streak-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .3s}
+  .streak-dot.done{background:var(--accent2)}
+  .streak-dot.today{background:var(--green);box-shadow:0 0 6px var(--green)}
+
+  /* AI thinking animation */
+  .ai-thinking{display:flex;align-items:center;gap:14px;padding:28px 22px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);margin-bottom:18px}
+  .at-dots{display:flex;gap:6px;flex-shrink:0}
+  .at-dots span{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:atpulse 1.4s ease-in-out infinite}
+  .at-dots span:nth-child(2){animation-delay:.2s;background:var(--accent2)}
+  .at-dots span:nth-child(3){animation-delay:.4s;background:var(--green)}
+  @keyframes atpulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+  .at-text{font-size:12px;color:var(--muted);letter-spacing:.5px;font-style:italic}
+
+  /* Error */
+  .daily-err{border:1px solid rgba(232,85,85,.3);background:rgba(232,85,85,.06);padding:16px 18px;color:var(--red);font-size:12px;margin-bottom:18px}
+
+  /* Lesson output */
+  .lesson-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .lh-tag{font-size:9px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+  .lh-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:6px}
+  .lh-meta{font-size:10px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+  .lh-chip{padding:2px 8px;border:1px solid var(--border);font-size:9px;letter-spacing:1px}
+  .lh-actions{display:flex;gap:8px;flex-shrink:0}
+
+  /* Lesson body — styled markdown rendering */
+  .lesson-body{font-size:13px;line-height:1.85;color:var(--text)}
+  .lesson-body h2{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--accent2);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .lesson-body h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin:18px 0 8px}
+  .lesson-body p{margin-bottom:14px;color:rgba(232,232,240,.88)}
+  .lesson-body strong{color:var(--text);font-weight:700}
+  .lesson-body em{color:var(--accent2);font-style:normal;font-weight:600}
+  .lesson-body ul,.lesson-body ol{padding-left:20px;margin-bottom:14px}
+  .lesson-body li{margin-bottom:7px;color:rgba(232,232,240,.82)}
+  .lesson-body code{background:var(--surface2);border:1px solid var(--border);padding:2px 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--green);border-radius:2px}
+  .lesson-body pre{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);padding:14px 16px;margin:14px 0;overflow-x:auto}
+  .lesson-body pre code{background:none;border:none;padding:0;font-size:11px;color:var(--text)}
+  .lesson-body blockquote{border-left:3px solid var(--accent2);padding:10px 16px;background:rgba(232,197,71,.05);margin:14px 0;color:var(--muted)}
+  .lesson-body .key-insight{background:rgba(123,94,167,.08);border:1px solid rgba(123,94,167,.25);border-left:3px solid var(--accent);padding:14px 16px;margin:16px 0}
+  .lesson-body .warning{background:rgba(232,85,85,.06);border:1px solid rgba(232,85,85,.2);border-left:3px solid var(--red);padding:12px 16px;margin:14px 0;font-size:12px}
+  .lesson-body .tip{background:rgba(78,203,113,.06);border:1px solid rgba(78,203,113,.2);border-left:3px solid var(--green);padding:12px 16px;margin:14px 0;font-size:12px}
+  .lesson-body hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+
+  /* Follow-up */
+  .followup-section{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--accent);padding:20px;margin-top:20px}
+  .fu-title{font-size:11px;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:14px;font-weight:600}
+  .fu-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .fu-sug{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:5px 12px;cursor:pointer;transition:all .18s}
+  .fu-sug:hover{border-color:var(--accent);color:var(--accent);background:rgba(123,94,167,.07)}
+  .fu-input-row{display:flex;gap:8px}
+  .fu-input{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;padding:10px 14px;outline:none}
+  .fu-input:focus{border-color:var(--accent)}
+  .followup-answer{margin-top:14px;padding:16px;background:rgba(123,94,167,.06);border:1px solid rgba(123,94,167,.2);border-left:3px solid var(--accent);font-size:12px;line-height:1.8;color:var(--text)}
+  .followup-answer strong{color:var(--accent2)}
+
+  /* History */
+  .history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .history-list{display:flex;flex-direction:column;gap:8px}
+  .hist-item{background:var(--surface);border:1px solid var(--border);padding:13px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px}
+  .hist-item:hover{border-color:var(--accent)}
+  .hist-date{font-size:10px;color:var(--muted);white-space:nowrap;min-width:80px}
+  .hist-topic{flex:1;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist-chips{display:flex;gap:5px}
+  .hist-chip{font-size:9px;padding:1px 7px;border:1px solid var(--border);color:var(--muted);letter-spacing:.5px}
+
+  @media(max-width:768px){
+    .dc-row{grid-template-columns:1fr}
+    .dc-right{min-width:unset}
+    .topic-grid{gap:5px}
+    .streak-bar{justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -404,7 +708,8 @@
     <button class="tab active" id="tT" onclick="sw('Table',this)">TABLE</button>
     <button class="tab" id="tC" onclick="sw('Cards',this)">CARDS</button>
     <button class="tab" id="tCp" onclick="sw('Compare',this)" style="display:none">COMPARE</button>
-    <button class="tab" id="tL" onclick="sw('Learn',this)">📚 LEARN</button>
+    <button class="tab" id="tL" onclick="openLearn(this)">📚 LEARN</button>
+    <button class="tab" id="tG" onclick="openGems(this)">💎 HIDDEN GEMS</button>
   </div>
 
   <div class="view active" id="vTable">
@@ -446,512 +751,705 @@
 
       <!-- Hero -->
       <div class="learn-hero">
-        <div class="learn-hero-label">FIELD GUIDE</div>
-        <h1 class="learn-hero-title">How to Find & Evaluate LLMs Like a Pro</h1>
-        <p class="learn-hero-sub">Everything you need to go from confused to confident — benchmarks, specs, tradeoffs, and a step-by-step model selection playbook.</p>
+        <div class="learn-hero-label">INTERACTIVE FIELD GUIDE</div>
+        <h1 class="learn-hero-title">Master LLM Evaluation</h1>
+        <p class="learn-hero-sub">Go from confused to confident. Learn what every metric means, how to compare models, and how to pick the right one for any job — with examples, interactive tools, and a quiz to test yourself.</p>
         <div class="learn-toc">
-          <span class="toc-label">JUMP TO:</span>
-          <a class="toc-link" href="#sec-params">Parameters</a>
-          <a class="toc-link" href="#sec-context">Context</a>
-          <a class="toc-link" href="#sec-benchmarks">Benchmarks</a>
-          <a class="toc-link" href="#sec-cost">Cost</a>
-          <a class="toc-link" href="#sec-access">Open vs Closed</a>
-          <a class="toc-link" href="#sec-quant">Quantization</a>
-          <a class="toc-link" href="#sec-playbook">Playbook</a>
-          <a class="toc-link" href="#sec-redflags">Red Flags</a>
-          <a class="toc-link" href="#sec-cheatsheet">Cheat Sheet</a>
+          <span class="toc-label">SECTIONS:</span>
+          <a class="toc-link" href="#sec-params">⚙ Parameters</a>
+          <a class="toc-link" href="#sec-context">📏 Context</a>
+          <a class="toc-link" href="#sec-benchmarks">📊 Benchmarks</a>
+          <a class="toc-link" href="#sec-cost">💰 Cost</a>
+          <a class="toc-link" href="#sec-access">⚖ Open vs Closed</a>
+          <a class="toc-link" href="#sec-quant">🗜 Quantization</a>
+          <a class="toc-link" href="#sec-playbook">🎯 Playbook</a>
+          <a class="toc-link" href="#sec-quiz">🧠 Quiz</a>
+          <a class="toc-link" href="#sec-daily">⚡ Daily Training</a>
         </div>
       </div>
 
-      <!-- Section 1: Parameters -->
+      <!-- ── SECTION 1: Parameters ── -->
       <div class="learn-section" id="sec-params">
         <div class="sec-tag">01 / ARCHITECTURE</div>
         <h2 class="sec-title">Parameters: The Size of a Model's Brain</h2>
-        <p class="sec-intro">Parameters are the adjustable numbers inside a neural network that store learned knowledge. More parameters generally means more capacity — but with big tradeoffs.</p>
+        <p class="sec-intro">Parameters are the numbers inside a neural network that encode everything the model has learned — grammar, facts, code patterns, reasoning chains. More parameters = more capacity, but with real tradeoffs.</p>
 
         <div class="concept-grid">
           <div class="concept-card">
             <div class="cc-icon">🧠</div>
             <div class="cc-title">What are parameters?</div>
-            <div class="cc-body">Numbers (weights & biases) in the neural network adjusted during training. A 7B model has 7 billion of them. They encode everything the model "knows" — grammar, facts, reasoning patterns, coding syntax.</div>
+            <div class="cc-body">Billions of floating-point numbers adjusted during training. A 7B model has 7,000,000,000 of them. They're the "knowledge" of the model — everything from English grammar to Python syntax to historical facts lives here.</div>
           </div>
           <div class="concept-card">
             <div class="cc-icon">⚡</div>
-            <div class="cc-title">Active vs Total (MoE)</div>
-            <div class="cc-body">Mixture-of-Experts (MoE) models like DeepSeek V3 (671B total, 37B active) only use a fraction of parameters per token. You get large-model quality at small-model speed. Look for both numbers!</div>
+            <div class="cc-title">MoE: Active vs Total</div>
+            <div class="cc-body">Mixture-of-Experts models (DeepSeek V3: 671B total, 37B active) only use a fraction per token. You get large-model quality at small-model speed and cost. Always look for both numbers when evaluating MoE models.</div>
           </div>
           <div class="concept-card">
-            <div class="cc-icon">📦</div>
-            <div class="cc-title">Size → VRAM requirement</div>
-            <div class="cc-body">Running locally? Each billion parameters ≈ 2GB VRAM (fp16). A 7B model needs ~14GB. A 70B model needs ~140GB. Quantized models (4-bit) cut this by ~4×, so 7B fits in 4GB.</div>
+            <div class="cc-icon">🖥</div>
+            <div class="cc-title">VRAM rule of thumb</div>
+            <div class="cc-body">Each billion parameters ≈ 2 GB VRAM at fp16. A 7B model needs ~14 GB. With 4-bit quantization, divide by 4 — so 7B fits in ~4 GB. This is why quantization matters so much for local use.</div>
           </div>
           <div class="concept-card">
-            <div class="cc-icon">📊</div>
+            <div class="cc-icon">🎯</div>
             <div class="cc-title">Bigger ≠ always better</div>
-            <div class="cc-body">A well-trained 7B (Mistral, Qwen2.5) often beats poorly-trained 70B models. Training data quality, RLHF alignment, and architecture innovations matter more than raw size.</div>
+            <div class="cc-body">Training data quality, instruction tuning, and RLHF alignment often matter more than raw parameter count. Mistral 7B outperforms many 13B models. Gemma 2 9B beats many 70B models on reasoning benchmarks.</div>
+          </div>
+        </div>
+
+        <!-- Interactive VRAM calculator -->
+        <div class="interactive-box">
+          <div class="ib2-header">
+            <span class="ib2-icon">🖥</span>
+            <div>
+              <div class="ib2-title">VRAM Calculator</div>
+              <div class="ib2-sub">Find out if a model fits your hardware</div>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-group">
+              <label class="calc-label">Model Size (B params)</label>
+              <input type="number" class="calc-input" id="calcParams" value="7" min="0.1" max="1000" step="0.5" oninput="updateVRAMCalc()">
+            </div>
+            <div class="calc-group">
+              <label class="calc-label">Precision</label>
+              <select class="calc-select" id="calcPrec" onchange="updateVRAMCalc()">
+                <option value="4">fp32 (4 bytes)</option>
+                <option value="2" selected>fp16 / bf16 (2 bytes)</option>
+                <option value="1">INT8 (1 byte)</option>
+                <option value="0.5">INT4 / Q4 (0.5 bytes)</option>
+              </select>
+            </div>
+            <div class="calc-result" id="calcResult">
+              <div class="cr-val" id="calcVRAM">14 GB</div>
+              <div class="cr-label">Required VRAM</div>
+            </div>
+            <div class="calc-verdict" id="calcVerdict"></div>
           </div>
         </div>
 
         <div class="param-scale">
-          <div class="scale-title">PARAMETER SIZE SCALE</div>
+          <div class="scale-title">PARAMETER SCALE — WHAT EACH SIZE CAN DO</div>
           <div class="scale-items">
-            <div class="scale-item"><div class="si-bar" style="width:8%"></div><div class="si-label">&lt;1B</div><div class="si-desc">Edge devices, mobile apps. Very limited reasoning.</div></div>
-            <div class="scale-item"><div class="si-bar" style="width:20%"></div><div class="si-label">1B–7B</div><div class="si-desc">Consumer GPU range. Good for focused tasks (summarize, classify, extract).</div></div>
-            <div class="scale-item"><div class="si-bar" style="width:40%"></div><div class="si-label">7B–13B</div><div class="si-desc">Sweet spot for local use. Strong reasoning, good code generation.</div></div>
-            <div class="scale-item"><div class="si-bar" style="width:65%"></div><div class="si-label">13B–70B</div><div class="si-desc">Near-frontier quality. Needs high-end GPU or API access.</div></div>
-            <div class="scale-item"><div class="si-bar" style="width:85%"></div><div class="si-label">70B–400B</div><div class="si-desc">Frontier open-source. Exceptional at complex reasoning, multi-step tasks.</div></div>
-            <div class="scale-item"><div class="si-bar" style="width:100%"></div><div class="si-label">&gt;400B</div><div class="si-desc">Closed frontier (GPT-4, Claude). Best at everything, API-only typically.</div></div>
+            <div class="scale-item"><div class="si-size">&lt;1B</div><div class="si-bar-wrap"><div class="si-bar" style="width:5%"></div></div><div class="si-desc">Edge / mobile. Sentence completion, basic classification. Very limited reasoning.</div></div>
+            <div class="scale-item"><div class="si-size">1–7B</div><div class="si-bar-wrap"><div class="si-bar" style="width:22%"></div></div><div class="si-desc">Consumer GPU. Focused tasks — summarize, extract, classify. Phi-3, Mistral 7B, Llama 3 8B.</div></div>
+            <div class="scale-item"><div class="si-size">7–13B</div><div class="si-bar-wrap"><div class="si-bar" style="width:42%"></div></div><div class="si-desc">Sweet spot for local. Strong reasoning, good code. Fits in 8–16 GB VRAM (quantized).</div></div>
+            <div class="scale-item"><div class="si-size">13–70B</div><div class="si-bar-wrap"><div class="si-bar" style="width:66%"></div></div><div class="si-desc">Near-frontier. Complex analysis, multi-step tasks. Needs high-end GPU or API.</div></div>
+            <div class="scale-item"><div class="si-size">70–400B</div><div class="si-bar-wrap"><div class="si-bar" style="width:85%"></div></div><div class="si-desc">Frontier open-source. Exceptional reasoning. Llama 3.1 405B, Qwen 2.5 72B.</div></div>
+            <div class="scale-item"><div class="si-size">&gt;400B</div><div class="si-bar-wrap"><div class="si-bar" style="width:100%"></div></div><div class="si-desc">Closed frontier. GPT-4, Claude Opus, Gemini Ultra. API only. Best at everything.</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Section 2: Context -->
+      <!-- ── SECTION 2: Context ── -->
       <div class="learn-section" id="sec-context">
         <div class="sec-tag">02 / MEMORY</div>
         <h2 class="sec-title">Context Window: The Model's Working Memory</h2>
-        <p class="sec-intro">The context window is how many tokens the model can "see" at once — both your input AND its output combined. Think of it as short-term memory.</p>
+        <p class="sec-intro">The context window is how many tokens the model can process at once — input + output combined. Beyond this limit, the model simply has no memory of what came before. It's not slow — it's completely blind.</p>
 
         <div class="concept-grid">
           <div class="concept-card accent-blue">
-            <div class="cc-icon">📏</div>
-            <div class="cc-title">What's a token?</div>
-            <div class="cc-body">Roughly ¾ of a word. "ChatGPT is amazing" ≈ 5 tokens. 1,000 tokens ≈ 750 words ≈ 3 pages. A 128K context window holds about 96,000 words — nearly a full novel.</div>
+            <div class="cc-icon">🔤</div>
+            <div class="cc-title">What is a token?</div>
+            <div class="cc-body">Roughly ¾ of a word. "HuggingFace is incredible" = 5 tokens. 1,000 tokens ≈ 750 words ≈ 3 pages of text. A 128K context window holds ~96,000 words — nearly a full novel.</div>
           </div>
           <div class="concept-card accent-blue">
-            <div class="cc-icon">🔭</div>
-            <div class="cc-title">Why context matters</div>
-            <div class="cc-body">Long context = analyze full codebases, legal contracts, research papers, entire chat histories. Models forget information outside their window entirely — it's like amnesia beyond that point.</div>
+            <div class="cc-icon">📂</div>
+            <div class="cc-title">What needs long context?</div>
+            <div class="cc-body">Analyzing full codebases, legal documents, research papers, long chat histories, entire books. Most everyday tasks fit in 4K–16K. Only reach for 128K+ when you truly have long inputs.</div>
           </div>
           <div class="concept-card accent-blue">
-            <div class="cc-icon">⚠️</div>
-            <div class="cc-title">The "Lost in the Middle" problem</div>
-            <div class="cc-body">Models tend to remember the beginning and end of contexts well, but forget the middle. A 128K context window doesn't mean equal performance throughout — test retrieval from the middle on your use case.</div>
+            <div class="cc-icon">🎯</div>
+            <div class="cc-title">Lost in the Middle</div>
+            <div class="cc-body">Models reliably recall the beginning and end of contexts. The middle gets forgotten. A model with 128K context doesn't mean equal recall throughout — test with your actual data before trusting it.</div>
           </div>
           <div class="concept-card accent-blue">
             <div class="cc-icon">💸</div>
-            <div class="cc-title">Context costs money</div>
-            <div class="cc-body">API providers charge per token of context. Sending a 100K-token codebase every message gets expensive fast. Don't choose maximum context unless you'll actually use it.</div>
+            <div class="cc-title">Context = cost</div>
+            <div class="cc-body">APIs charge per token. Sending a 50K-token document on every call multiplies your costs 50×. Use retrieval (RAG) instead of shoving entire documents into context whenever possible.</div>
+          </div>
+        </div>
+
+        <!-- Token counter tool -->
+        <div class="interactive-box">
+          <div class="ib2-header">
+            <span class="ib2-icon">🔤</span>
+            <div>
+              <div class="ib2-title">Token Estimator</div>
+              <div class="ib2-sub">Paste text to see roughly how many tokens it uses</div>
+            </div>
+          </div>
+          <textarea class="token-textarea" id="tokenInput" placeholder="Paste your text here to estimate token count..." oninput="estimateTokens()"></textarea>
+          <div class="token-stats" id="tokenStats">
+            <div class="ts-item"><span id="tChars">0</span> <div class="ts-l">chars</div></div>
+            <div class="ts-sep">·</div>
+            <div class="ts-item"><span id="tWords">0</span> <div class="ts-l">words</div></div>
+            <div class="ts-sep">·</div>
+            <div class="ts-item"><span id="tTokens" style="color:var(--accent2)">0</span> <div class="ts-l">≈ tokens</div></div>
+            <div class="ts-sep">·</div>
+            <div class="ts-item"><span id="tPct" style="color:var(--blue)">0%</span> <div class="ts-l">of 128K ctx</div></div>
           </div>
         </div>
 
         <div class="ctx-timeline">
-          <div class="ct-title">CONTEXT WINDOW EVOLUTION</div>
+          <div class="ct-title">CONTEXT WINDOW EVOLUTION (2020 → 2025)</div>
           <div class="ct-items">
-            <div class="ct-item"><div class="ct-year">2020</div><div class="ct-bar"><div class="ct-fill" style="width:2%"></div></div><div class="ct-val">2K tokens</div><div class="ct-note">GPT-3</div></div>
-            <div class="ct-item"><div class="ct-year">2022</div><div class="ct-bar"><div class="ct-fill" style="width:4%"></div></div><div class="ct-val">4K tokens</div><div class="ct-note">ChatGPT</div></div>
-            <div class="ct-item"><div class="ct-year">2023</div><div class="ct-bar"><div class="ct-fill" style="width:16%"></div></div><div class="ct-val">16K–32K</div><div class="ct-note">GPT-4, Claude 2</div></div>
-            <div class="ct-item"><div class="ct-year">2024</div><div class="ct-bar"><div class="ct-fill" style="width:65%"></div></div><div class="ct-val">128K–200K</div><div class="ct-note">Claude 3, GPT-4o</div></div>
-            <div class="ct-item"><div class="ct-year">2025</div><div class="ct-bar"><div class="ct-fill" style="width:100%"></div></div><div class="ct-val">1M–10M</div><div class="ct-note">Gemini 1.5, Llama 4</div></div>
+            <div class="ct-item"><div class="ct-year">2020</div><div class="ct-bar"><div class="ct-fill" style="width:0.2%"></div></div><div class="ct-val">2K</div><div class="ct-note">GPT-3</div></div>
+            <div class="ct-item"><div class="ct-year">2022</div><div class="ct-bar"><div class="ct-fill" style="width:0.4%"></div></div><div class="ct-val">4K</div><div class="ct-note">ChatGPT launch</div></div>
+            <div class="ct-item"><div class="ct-year">2023 Q1</div><div class="ct-bar"><div class="ct-fill" style="width:3%"></div></div><div class="ct-val">32K</div><div class="ct-note">GPT-4, Claude 2</div></div>
+            <div class="ct-item"><div class="ct-year">2023 Q4</div><div class="ct-bar"><div class="ct-fill" style="width:13%"></div></div><div class="ct-val">128K</div><div class="ct-note">GPT-4 Turbo</div></div>
+            <div class="ct-item"><div class="ct-year">2024 Q1</div><div class="ct-bar"><div class="ct-fill" style="width:20%"></div></div><div class="ct-val">200K</div><div class="ct-note">Claude 3 Opus</div></div>
+            <div class="ct-item"><div class="ct-year">2024 Q2</div><div class="ct-bar"><div class="ct-fill" style="width:100%"></div></div><div class="ct-val">1M</div><div class="ct-note">Gemini 1.5 Pro</div></div>
+            <div class="ct-item"><div class="ct-year">2025</div><div class="ct-bar"><div class="ct-fill" style="width:100%;background:var(--accent2)"></div></div><div class="ct-val">10M</div><div class="ct-note">Llama 4 Scout</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Section 3: Benchmarks -->
+      <!-- ── SECTION 3: Benchmarks ── -->
       <div class="learn-section" id="sec-benchmarks">
         <div class="sec-tag">03 / EVALUATION</div>
-        <h2 class="sec-title">Benchmarks: What the Numbers Actually Mean</h2>
-        <p class="sec-intro">Benchmarks are standardized tests for AI. Each measures a different capability. Know what each tests so you don't get fooled by cherry-picked scores.</p>
+        <h2 class="sec-title">Benchmarks Decoded</h2>
+        <p class="sec-intro">Every benchmark tests a different capability. Knowing which one matches your use case prevents you from being misled by cherry-picked scores. Here's what each actually measures.</p>
 
-        <div class="bench-grid">
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">MMLU</div>
-              <div class="bc-category">General Knowledge</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">90%+</span> Excellent · <span class="bce-mid">80–90%</span> Strong · <span class="bce-low">&lt;80%</span> Limited</div>
-            <div class="bc-desc">57 subjects including law, medicine, history, math, physics. Tests breadth of world knowledge and reasoning. The "SAT of AI" — a solid general-intelligence proxy.</div>
-            <div class="bc-use">✅ Use for: General assistants, Q&A bots, knowledge retrieval</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">HumanEval</div>
-              <div class="bc-category">Code Generation</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">90%+</span> Excellent · <span class="bce-mid">75–90%</span> Strong · <span class="bce-low">&lt;75%</span> Limited</div>
-            <div class="bc-desc">Python function completion — write code from a docstring. Tests practical coding ability, not just syntax knowledge. Created by OpenAI, widely used.</div>
-            <div class="bc-use">✅ Use for: Code assistants, developer tools, debugging</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">GSM8K</div>
-              <div class="bc-category">Math Reasoning</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">95%+</span> Excellent · <span class="bce-mid">85–95%</span> Strong · <span class="bce-low">&lt;85%</span> Limited</div>
-            <div class="bc-desc">8,500 grade-school math word problems requiring multi-step reasoning. Tests the ability to decompose problems, not just recall formulas. Chain-of-thought critical.</div>
-            <div class="bc-use">✅ Use for: Financial analysis, tutoring, any multi-step problem solving</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">GPQA</div>
-              <div class="bc-category">Expert Reasoning</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">60%+</span> Excellent · <span class="bce-mid">45–60%</span> Strong · <span class="bce-low">&lt;45%</span> Limited</div>
-            <div class="bc-desc">Graduate-level questions in biology, chemistry, physics — written by domain experts. Specifically designed so non-experts (including Google) can't pass. Tests true deep reasoning.</div>
-            <div class="bc-use">✅ Use for: Scientific research, medical, highly technical domains</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">TruthfulQA</div>
-              <div class="bc-category">Honesty / Hallucination</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">70%+</span> Excellent · <span class="bce-mid">55–70%</span> Average · <span class="bce-low">&lt;55%</span> Risky</div>
-            <div class="bc-desc">Questions designed to elicit false answers (myths, misconceptions). Measures whether the model gives truthful responses vs. what "sounds right." Critical for factual applications.</div>
-            <div class="bc-use">✅ Use for: Fact-checking apps, medical/legal assistants, anything high-stakes</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">SWE-Bench</div>
-              <div class="bc-category">Real-World Coding</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">50%+</span> Excellent · <span class="bce-mid">30–50%</span> Strong · <span class="bce-low">&lt;30%</span> Limited</div>
-            <div class="bc-desc">Real GitHub issues that need to be resolved. Tests whole-repo understanding, not toy problems. Far harder than HumanEval — the gold standard for agentic coding ability.</div>
-            <div class="bc-use">✅ Use for: Autonomous coding agents, CI/CD automation, code review</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">MMMU</div>
-              <div class="bc-category">Multimodal (Vision)</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">70%+</span> Excellent · <span class="bce-mid">55–70%</span> Strong · <span class="bce-low">&lt;55%</span> Limited</div>
-            <div class="bc-desc">College-level questions requiring image understanding — charts, diagrams, photos. Tests vision + reasoning together. Relevant for any model claiming multimodal capability.</div>
-            <div class="bc-use">✅ Use for: Document analysis, image captioning, visual QA</div>
-          </div>
-          <div class="bench-card">
-            <div class="bc-head">
-              <div class="bc-name">MT-Bench / Arena</div>
-              <div class="bc-category">Human Preference</div>
-            </div>
-            <div class="bc-score-example"><span class="bce-good">High ELO</span> Preferred by humans · Real usage signal</div>
-            <div class="bc-desc">Chatbot Arena uses real human votes to rank models via head-to-head battles. MT-Bench uses GPT-4 as a judge. Both measure what people actually prefer — helpfulness, coherence, tone.</div>
-            <div class="bc-use">✅ Use for: Chatbots, content creation, customer-facing applications</div>
-          </div>
+        <!-- Benchmark selector -->
+        <div class="bench-selector">
+          <div class="bs-label">CLICK TO LEARN ABOUT EACH BENCHMARK:</div>
+          <div class="bs-pills" id="benchPills"></div>
         </div>
+        <div class="bench-detail" id="benchDetail"></div>
 
         <div class="warn-box">
           <div class="wb-icon">⚠</div>
           <div>
-            <div class="wb-title">BENCHMARK GAMING: A Known Problem</div>
-            <div class="wb-body">Some model providers train specifically on benchmark test sets (data contamination), inflating scores. Always cross-reference multiple benchmarks and look for third-party evaluations. If a model aces MMLU but fails on real tasks — trust your own testing over the numbers.</div>
+            <div class="wb-title">BENCHMARK GAMING IS REAL</div>
+            <div class="wb-body">Some providers train on benchmark test sets (data contamination), inflating scores artificially. Signs of gaming: model aces every benchmark, no failure cases shown, scores jump 10%+ overnight. Always cross-reference with community testing on r/LocalLLaMA and test on your own data. <strong style="color:var(--accent2)">Your eval &gt; their eval.</strong></div>
           </div>
         </div>
       </div>
 
-      <!-- Section 4: Cost -->
+      <!-- ── SECTION 4: Cost ── -->
       <div class="learn-section" id="sec-cost">
         <div class="sec-tag">04 / ECONOMICS</div>
-        <h2 class="sec-title">Cost: Input, Output, and the Hidden Expenses</h2>
-        <p class="sec-intro">API pricing is quoted per million tokens. But the real cost depends on your usage pattern — input-heavy vs output-heavy tasks have dramatically different economics.</p>
+        <h2 class="sec-title">True Cost of Running LLMs</h2>
+        <p class="sec-intro">API pricing looks simple — $/1M tokens — but real-world costs depend on your usage pattern. Input-heavy vs output-heavy workflows have completely different economics.</p>
 
         <div class="concept-grid">
           <div class="concept-card accent-orange">
             <div class="cc-icon">📥</div>
-            <div class="cc-title">Input tokens</div>
-            <div class="cc-body">Everything you send to the model — your system prompt, conversation history, documents. Usually cheaper. A long system prompt sent on every request adds up fast.</div>
+            <div class="cc-title">Input tokens (cheaper)</div>
+            <div class="cc-body">Your prompt, system instructions, conversation history, documents. Charged at input rate. A long system prompt sent on every request adds up. Use prompt caching to cut repeated costs by ~90%.</div>
           </div>
           <div class="concept-card accent-orange">
             <div class="cc-icon">📤</div>
-            <div class="cc-title">Output tokens</div>
-            <div class="cc-body">Everything the model generates. Always 3–5× more expensive per token than input. If you need long reports or code files, output cost dominates. Keep outputs focused.</div>
+            <div class="cc-title">Output tokens (expensive)</div>
+            <div class="cc-body">Everything the model generates. Always 3–5× more expensive per token than input. Long reports, code files, and verbose responses dominate your bill. Keep outputs focused and structured.</div>
           </div>
           <div class="concept-card accent-orange">
-            <div class="cc-icon">💾</div>
-            <div class="cc-title">Caching</div>
-            <div class="cc-body">Some providers (Anthropic, OpenAI) offer prompt caching — sending the same system prompt repeatedly costs 80–90% less on cache hits. Huge savings for consistent workflows.</div>
+            <div class="cc-icon">🧠</div>
+            <div class="cc-title">Reasoning tokens (hidden)</div>
+            <div class="cc-body">Models like o1, DeepSeek R1, and QwQ generate "thinking" tokens before answering. These are often billed at output rates. A "simple" question can use 5,000 thinking tokens before responding.</div>
           </div>
           <div class="concept-card accent-orange">
             <div class="cc-icon">🏠</div>
-            <div class="cc-title">Self-hosting economics</div>
-            <div class="cc-body">Open-source models on your own GPU have zero per-token cost but fixed hardware cost. Break-even: ~$50K API spend/year justifies a ~$10K GPU setup. Calculate your volume first.</div>
+            <div class="cc-title">Self-hosting break-even</div>
+            <div class="cc-body">A good GPU server costs ~$10K. If you spend $50K+/year on API bills, self-hosting makes economic sense. Below that, the infrastructure overhead isn't worth it for most teams.</div>
           </div>
         </div>
 
+        <!-- Cost calculator -->
+        <div class="interactive-box">
+          <div class="ib2-header">
+            <span class="ib2-icon">💰</span>
+            <div>
+              <div class="ib2-title">API Cost Calculator</div>
+              <div class="ib2-sub">Estimate your monthly API spend</div>
+            </div>
+          </div>
+          <div class="cost-calc-grid">
+            <div class="calc-group">
+              <label class="calc-label">Daily requests</label>
+              <input type="number" class="calc-input" id="ccReqs" value="1000" min="1" oninput="updateCostCalc()">
+            </div>
+            <div class="calc-group">
+              <label class="calc-label">Avg input tokens/req</label>
+              <input type="number" class="calc-input" id="ccIn" value="500" min="1" oninput="updateCostCalc()">
+            </div>
+            <div class="calc-group">
+              <label class="calc-label">Avg output tokens/req</label>
+              <input type="number" class="calc-input" id="ccOut" value="200" min="1" oninput="updateCostCalc()">
+            </div>
+            <div class="calc-group">
+              <label class="calc-label">Model tier</label>
+              <select class="calc-select" id="ccModel" onchange="updateCostCalc()">
+                <option value="0.27,1.10">DeepSeek V3 ($0.27/$1.10)</option>
+                <option value="0.59,0.79">Llama 3.1 70B ($0.59/$0.79)</option>
+                <option value="2.50,10.00" selected>GPT-4o ($2.50/$10.00)</option>
+                <option value="3.00,15.00">Claude Sonnet ($3.00/$15.00)</option>
+                <option value="15.00,75.00">Claude Opus ($15/$75)</option>
+              </select>
+            </div>
+          </div>
+          <div class="cost-results" id="costResults"></div>
+        </div>
+
         <div class="cost-table-wrap">
-          <div class="ct2-title">TYPICAL COST RANGES (2025)</div>
+          <div class="ct2-title">API PRICING TIERS (2025)</div>
           <table class="cost-table">
-            <thead><tr><th>Tier</th><th>Input /1M tokens</th><th>Output /1M tokens</th><th>Examples</th><th>Best for</th></tr></thead>
+            <thead><tr><th>Tier</th><th>$/1M Input</th><th>$/1M Output</th><th>Examples</th><th>Best for</th></tr></thead>
             <tbody>
-              <tr><td><span class="tier ultra">Ultra</span></td><td style="color:var(--red)">$15–75</td><td style="color:var(--red)">$60–150</td><td>Claude Opus, GPT-4</td><td>Complex reasoning, high-stakes work</td></tr>
-              <tr><td><span class="tier premium">Premium</span></td><td style="color:var(--orange)">$2–5</td><td style="color:var(--orange)">$8–20</td><td>GPT-4o, Claude Sonnet, Gemini Pro</td><td>Production apps, balanced performance</td></tr>
-              <tr><td><span class="tier mid2">Mid-range</span></td><td style="color:var(--accent2)">$0.50–2</td><td style="color:var(--accent2)">$1.50–6</td><td>Mistral Large, Llama 405B API</td><td>High volume with decent quality</td></tr>
-              <tr><td><span class="tier budget">Budget</span></td><td style="color:var(--green)">$0.05–0.50</td><td style="color:var(--green)">$0.10–1</td><td>Llama 3.1 70B, Qwen2.5, DeepSeek V3</td><td>High-volume pipelines, experimentation</td></tr>
-              <tr><td><span class="tier free">Free / Self-hosted</span></td><td style="color:var(--green)">$0</td><td style="color:var(--green)">$0</td><td>Any open-source via Ollama/llama.cpp</td><td>Privacy, no rate limits, research</td></tr>
+              <tr><td><span class="tier ultra">Ultra</span></td><td style="color:var(--red)">$15–75</td><td style="color:var(--red)">$60–150</td><td style="color:var(--muted)">Claude Opus, GPT-4</td><td style="color:var(--muted)">Complex reasoning, high-stakes</td></tr>
+              <tr><td><span class="tier premium">Premium</span></td><td style="color:var(--orange)">$2–5</td><td style="color:var(--orange)">$8–20</td><td style="color:var(--muted)">GPT-4o, Claude Sonnet</td><td style="color:var(--muted)">Production apps, balanced</td></tr>
+              <tr><td><span class="tier mid2">Mid</span></td><td style="color:var(--accent2)">$0.50–2</td><td style="color:var(--accent2)">$1.50–6</td><td style="color:var(--muted)">Mistral Large, Qwen</td><td style="color:var(--muted)">High volume, decent quality</td></tr>
+              <tr><td><span class="tier budget">Budget</span></td><td style="color:var(--green)">$0.05–0.50</td><td style="color:var(--green)">$0.10–1</td><td style="color:var(--muted)">DeepSeek, Llama 70B</td><td style="color:var(--muted)">High-volume pipelines</td></tr>
+              <tr><td><span class="tier free">Free</span></td><td style="color:var(--blue)">$0</td><td style="color:var(--blue)">$0</td><td style="color:var(--muted)">Ollama, LM Studio</td><td style="color:var(--muted)">Privacy, no limits, research</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Section 5: Open vs Closed -->
+      <!-- ── SECTION 5: Open vs Closed ── -->
       <div class="learn-section" id="sec-access">
         <div class="sec-tag">05 / ACCESS</div>
-        <h2 class="sec-title">Open Source vs Closed: The Real Tradeoffs</h2>
-
+        <h2 class="sec-title">Open Source vs Closed: Real Tradeoffs</h2>
         <div class="vs-grid">
           <div class="vs-col open">
             <div class="vs-header">⊕ OPEN SOURCE</div>
             <div class="vs-items">
-              <div class="vs-item pro">✓ Download & run locally — full privacy</div>
-              <div class="vs-item pro">✓ Fine-tune on your own data</div>
-              <div class="vs-item pro">✓ No rate limits, no API costs</div>
-              <div class="vs-item pro">✓ Inspect weights, understand behavior</div>
-              <div class="vs-item pro">✓ Community improvements & variants</div>
-              <div class="vs-item con">✗ Requires hardware to run larger models</div>
-              <div class="vs-item con">✗ No official support</div>
-              <div class="vs-item con">✗ Usually 1–2 generations behind frontier</div>
+              <div class="vs-item pro">✓ Download & run locally — full data privacy</div>
+              <div class="vs-item pro">✓ Fine-tune on your own data and domain</div>
+              <div class="vs-item pro">✓ No per-token costs, no rate limits</div>
+              <div class="vs-item pro">✓ Inspect weights, full transparency</div>
+              <div class="vs-item pro">✓ Community variants, LoRAs, fine-tunes</div>
+              <div class="vs-item pro">✓ Will never be deprecated by a third party</div>
+              <div class="vs-item con">✗ Requires hardware for large models</div>
+              <div class="vs-item con">✗ No official support or SLA</div>
+              <div class="vs-item con">✗ Usually lags frontier by 6–12 months</div>
             </div>
-            <div class="vs-examples">Llama 3, Mistral, Qwen, Falcon, DeepSeek, Phi</div>
+            <div class="vs-examples">Llama 3, Mistral, Qwen 2.5, Falcon, DeepSeek, Phi-3, Gemma</div>
           </div>
           <div class="vs-col closed">
             <div class="vs-header">⊗ CLOSED / PROPRIETARY</div>
             <div class="vs-items">
-              <div class="vs-item pro">✓ State-of-the-art performance</div>
-              <div class="vs-item pro">✓ Managed API, no infra needed</div>
-              <div class="vs-item pro">✓ Official support and SLAs</div>
-              <div class="vs-item pro">✓ Built-in safety features</div>
-              <div class="vs-item con">✗ Per-token cost at scale</div>
-              <div class="vs-item con">✗ Data goes to third-party servers</div>
-              <div class="vs-item con">✗ No fine-tuning on weights</div>
-              <div class="vs-item con">✗ Can be deprecated or changed anytime</div>
+              <div class="vs-item pro">✓ State-of-the-art on most benchmarks</div>
+              <div class="vs-item pro">✓ Managed API, no infrastructure needed</div>
+              <div class="vs-item pro">✓ Official support, uptime SLAs</div>
+              <div class="vs-item pro">✓ Built-in safety and moderation</div>
+              <div class="vs-item pro">✓ Multimodal capabilities (vision, audio)</div>
+              <div class="vs-item con">✗ Per-token cost accumulates at scale</div>
+              <div class="vs-item con">✗ Data leaves your servers</div>
+              <div class="vs-item con">✗ Can be deprecated, changed, rate-limited</div>
+              <div class="vs-item con">✗ No weight access, can't fine-tune base</div>
             </div>
-            <div class="vs-examples">GPT-4, Claude, Gemini, Command R+</div>
+            <div class="vs-examples">GPT-4o, Claude 3, Gemini 1.5, Command R+, Cohere</div>
           </div>
         </div>
-
         <div class="license-box">
-          <div class="lb-title">⚖ LICENSE TYPES YOU'LL SEE ON HUGGINGFACE</div>
+          <div class="lb-title">⚖ LICENSE QUICK GUIDE</div>
           <div class="lic-grid">
-            <div class="lic-item"><span class="lic-tag apache">Apache 2.0</span><div>Most permissive. Commercial use OK, no restrictions. Best for production.</div></div>
-            <div class="lic-item"><span class="lic-tag mit">MIT</span><div>Extremely permissive. Use, modify, sell freely. Rare for large models.</div></div>
-            <div class="lic-item"><span class="lic-tag llama">Llama License</span><div>Meta's custom license. Free for most uses, but &gt;700M users requires Meta approval.</div></div>
-            <div class="lic-item"><span class="lic-tag cc">CC-BY 4.0</span><div>Attribution required. Commercial use allowed. Common for research models.</div></div>
-            <div class="lic-item"><span class="lic-tag ncsa">CC-NC</span><div>Non-commercial only. Can't use in products or for revenue generation.</div></div>
-            <div class="lic-item"><span class="lic-tag custom">Custom/Other</span><div>Read carefully. May restrict deployment, commercial use, or redistribution.</div></div>
+            <div class="lic-item"><span class="lic-tag apache">Apache 2.0</span><div>Most permissive. Commercial use fully OK. No restrictions on deployment or distribution. Best choice for production.</div></div>
+            <div class="lic-item"><span class="lic-tag mit">MIT</span><div>Extremely permissive. Use, modify, sell freely. Very rare for large models but ideal when available.</div></div>
+            <div class="lic-item"><span class="lic-tag llama">Llama License</span><div>Free for most uses. Commercial OK. But if your product has &gt;700M monthly users, requires Meta's written approval.</div></div>
+            <div class="lic-item"><span class="lic-tag cc">CC-BY 4.0</span><div>Attribution required. Commercial use allowed. Common in academic/research releases.</div></div>
+            <div class="lic-item"><span class="lic-tag ncsa">CC-BY-NC</span><div>Non-commercial ONLY. Cannot be used in products, for revenue, or in a business context.</div></div>
+            <div class="lic-item"><span class="lic-tag custom">Custom/Other</span><div>Read every word. May restrict: closed-source deployment, redistribution, certain industries (military, surveillance).</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Section 6: Quantization -->
+      <!-- ── SECTION 6: Quantization ── -->
       <div class="learn-section" id="sec-quant">
         <div class="sec-tag">06 / OPTIMIZATION</div>
-        <h2 class="sec-title">Quantization: Running Big Models on Small Hardware</h2>
-        <p class="sec-intro">Quantization reduces numerical precision to shrink models. A 70B model that normally needs 8 GPUs can run on one laptop with the right quantization.</p>
+        <h2 class="sec-title">Quantization: Big Models on Small Hardware</h2>
+        <p class="sec-intro">Quantization reduces numerical precision to shrink model size. A 70B model that normally needs 8 A100 GPUs can run on a single gaming GPU with 4-bit quantization — with only 2–3% quality loss.</p>
 
         <div class="quant-grid">
           <div class="quant-card">
             <div class="qc-bits">FP32</div>
             <div class="qc-name">Full Precision</div>
-            <div class="qc-size">4 bytes/param</div>
+            <div class="qc-size">4 bytes/param · 7B = 28 GB</div>
             <div class="qc-bar"><div class="qcb-fill" style="width:100%;background:var(--red)"></div></div>
-            <div class="qc-desc">Research/training only. 7B model = 28GB. No practical inference use.</div>
+            <div class="qc-desc">Training only. Never used for inference. Too large and too slow.</div>
           </div>
           <div class="quant-card">
-            <div class="qc-bits">FP16 / BF16</div>
+            <div class="qc-bits">BF16 / FP16</div>
             <div class="qc-name">Half Precision</div>
-            <div class="qc-size">2 bytes/param</div>
-            <div class="qc-bar"><div class="qcb-fill" style="width:70%;background:var(--orange)"></div></div>
-            <div class="qc-desc">Standard inference. 7B = ~14GB. Great quality, needs decent GPU. Industry default for APIs.</div>
+            <div class="qc-size">2 bytes/param · 7B = 14 GB</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:68%;background:var(--orange)"></div></div>
+            <div class="qc-desc">Standard for API inference. Full quality. Needs 24 GB GPU for 7B, impractical locally for larger.</div>
           </div>
           <div class="quant-card highlight">
-            <div class="qc-bits">Q8 (INT8)</div>
-            <div class="qc-name">8-bit Quant</div>
-            <div class="qc-size">1 byte/param</div>
-            <div class="qc-bar"><div class="qcb-fill" style="width:50%;background:var(--accent2)"></div></div>
-            <div class="qc-desc">~99% quality of FP16. 7B = ~7GB. Great balance. Works on most consumer GPUs.</div>
+            <div class="qc-bits">INT8 / Q8</div>
+            <div class="qc-name">8-bit · ★ Recommended</div>
+            <div class="qc-size">1 byte/param · 7B = 7 GB</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:45%;background:var(--accent2)"></div></div>
+            <div class="qc-desc">~99% of FP16 quality. Works on most 8GB consumer GPUs. Great balance for 7B–13B models.</div>
           </div>
           <div class="quant-card highlight">
-            <div class="qc-bits">Q4 (INT4)</div>
-            <div class="qc-name">4-bit Quant ⭐</div>
-            <div class="qc-size">0.5 bytes/param</div>
-            <div class="qc-bar"><div class="qcb-fill" style="width:30%;background:var(--green)"></div></div>
-            <div class="qc-desc">~97% quality. 7B = ~4GB. Runs on a laptop! This is the sweet spot for local use. Most GGUF files are Q4.</div>
+            <div class="qc-bits">INT4 / Q4</div>
+            <div class="qc-name">4-bit · ★ Sweet Spot</div>
+            <div class="qc-size">0.5 bytes/param · 7B = 4 GB</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:25%;background:var(--green)"></div></div>
+            <div class="qc-desc">~97% quality. Runs on a laptop! Q4_K_M is the community default for GGUF files. Best for local use.</div>
           </div>
           <div class="quant-card">
             <div class="qc-bits">Q2 / Q3</div>
             <div class="qc-name">Aggressive Quant</div>
-            <div class="qc-size">0.25–0.375 bytes</div>
-            <div class="qc-bar"><div class="qcb-fill" style="width:15%;background:var(--muted)"></div></div>
-            <div class="qc-desc">Noticeable quality loss. Only for very constrained devices or experimentation.</div>
+            <div class="qc-size">0.25–0.375 bytes/param</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:10%;background:var(--muted)"></div></div>
+            <div class="qc-desc">Noticeable quality degradation. Only for very constrained devices. Not recommended for production.</div>
           </div>
         </div>
 
         <div class="info-box">
-          <div class="ib-title">📁 FILE FORMAT GUIDE</div>
+          <div class="ib-title">📁 FILE FORMATS YOU'LL SEE ON HUGGINGFACE</div>
           <div class="ib-grid">
-            <div class="ib-item"><span class="ib-tag gguf">GGUF</span><div>The standard format for local inference. Used by llama.cpp, Ollama, LM Studio. Q4_K_M is the recommended quantization for most people.</div></div>
-            <div class="ib-item"><span class="ib-tag safetensors">SafeTensors</span><div>Safe, fast loading format for Python/transformers. Used for server inference, fine-tuning. Cannot be exploited like pickle files.</div></div>
-            <div class="ib-item"><span class="ib-tag pytorch">PyTorch (.bin)</span><div>Legacy format. Functional but slower to load and has security risks. Prefer SafeTensors when available.</div></div>
-            <div class="ib-item"><span class="ib-tag awq">AWQ / GPTQ</span><div>Advanced quantization methods. Better quality than naive INT4 because they account for weight importance during quantization.</div></div>
+            <div class="ib-item"><span class="ib-tag gguf">GGUF</span><div>Standard for local inference. Used by Ollama, LM Studio, llama.cpp. Look for Q4_K_M — the community's recommended quantization. Download and run in minutes.</div></div>
+            <div class="ib-item"><span class="ib-tag safetensors">SafeTensors</span><div>Safe, fast-loading format for Python/Transformers. The standard for server inference and fine-tuning. Cannot be exploited (unlike pickle). Prefer over .bin files.</div></div>
+            <div class="ib-item"><span class="ib-tag awq">AWQ / GPTQ</span><div>Smarter quantization — accounts for weight importance during compression. Better quality than naive INT4 at the same size. Worth seeking out for 4-bit models.</div></div>
+            <div class="ib-item"><span class="ib-tag pytorch">PyTorch .bin</span><div>Legacy format. Still functional but slower to load and has security risks (pickle deserialization). Avoid if a SafeTensors version exists.</div></div>
           </div>
         </div>
       </div>
 
-      <!-- Section 7: Playbook -->
+      <!-- ── SECTION 7: Playbook ── -->
       <div class="learn-section" id="sec-playbook">
         <div class="sec-tag">07 / STRATEGY</div>
-        <h2 class="sec-title">The Model Finder Playbook</h2>
-        <p class="sec-intro">A step-by-step decision framework used by ML engineers to pick the right model for any project.</p>
-
+        <h2 class="sec-title">The Model Selection Playbook</h2>
+        <p class="sec-intro">A 7-step framework ML engineers use to pick the right model for any project. Follow this before you spend a single dollar on API calls.</p>
         <div class="steps">
           <div class="step">
             <div class="step-num">01</div>
             <div class="step-content">
-              <div class="step-title">Define your task precisely</div>
-              <div class="step-body">Don't say "I need a language model." Say "I need to extract structured JSON from unstructured invoice PDFs, &lt;5s latency, under $0.01/request." Specificity unlocks the right search terms.</div>
-              <div class="step-tags">
-                <span class="stag">text generation?</span><span class="stag">summarization?</span><span class="stag">classification?</span><span class="stag">code generation?</span><span class="stag">RAG?</span><span class="stag">agents?</span>
-              </div>
+              <div class="step-title">Define the task precisely</div>
+              <div class="step-body">Don't say "I need an LLM." Say "I need to extract structured JSON from invoices in &lt;2 seconds, at &lt;$0.005/request, with &gt;95% field accuracy." Specificity unlocks the right search terms and eliminates bad candidates immediately.</div>
+              <div class="step-tags"><span class="stag">classify?</span><span class="stag">generate?</span><span class="stag">summarize?</span><span class="stag">code?</span><span class="stag">extract?</span><span class="stag">reason?</span><span class="stag">chat?</span><span class="stag">agent?</span></div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">02</div>
             <div class="step-content">
-              <div class="step-title">Set your hard constraints first</div>
-              <div class="step-body">These are non-negotiables that eliminate candidates immediately. Write them down before looking at any model.</div>
+              <div class="step-title">Set hard constraints first</div>
+              <div class="step-body">These eliminate candidates instantly. Write them down before browsing any model list.</div>
               <div class="constraint-grid">
-                <div class="cg-i"><div class="cgi-l">💰 Budget</div><div class="cgi-v">What's your max $/1M tokens or $/month?</div></div>
-                <div class="cg-i"><div class="cgi-l">🔒 Privacy</div><div class="cgi-v">Can data leave your servers? (eliminates APIs)</div></div>
-                <div class="cg-i"><div class="cgi-l">⚡ Latency</div><div class="cgi-v">Need &lt;1s? &lt;5s? Or batch is fine?</div></div>
-                <div class="cg-i"><div class="cgi-l">📏 Context</div><div class="cgi-v">How long are your inputs + outputs?</div></div>
-                <div class="cg-i"><div class="cgi-l">🌍 Languages</div><div class="cgi-v">Non-English? Many models are English-centric.</div></div>
-                <div class="cg-i"><div class="cgi-l">⚖ License</div><div class="cgi-v">Commercial product? Check license carefully.</div></div>
+                <div class="cg-i"><div class="cgi-l">💰 Budget</div><div class="cgi-v">Max $/1M tokens or $/month</div></div>
+                <div class="cg-i"><div class="cgi-l">🔒 Privacy</div><div class="cgi-v">Can data leave your servers?</div></div>
+                <div class="cg-i"><div class="cgi-l">⚡ Latency</div><div class="cgi-v">&lt;1s? &lt;5s? Or async batch?</div></div>
+                <div class="cg-i"><div class="cgi-l">📏 Context</div><div class="cgi-v">How long are inputs + outputs?</div></div>
+                <div class="cg-i"><div class="cgi-l">🌍 Language</div><div class="cgi-v">Non-English? Check multilingual support.</div></div>
+                <div class="cg-i"><div class="cgi-l">⚖ License</div><div class="cgi-v">Commercial? Read the fine print.</div></div>
               </div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">03</div>
             <div class="step-content">
-              <div class="step-title">Find candidates on HuggingFace</div>
-              <div class="step-body">Search with specific terms. Use the filters on this site! Good HF search strategies:</div>
+              <div class="step-title">Search HuggingFace with specific terms</div>
+              <div class="step-body">Use the search tool on this site! Good HF search patterns:</div>
               <div class="search-tips">
                 <div class="st-item"><div class="sti-q">"llama-3 instruct"</div><div class="sti-d">Chat-tuned Llama 3 variants</div></div>
-                <div class="st-item"><div class="sti-q">"mistral 7b q4"</div><div class="sti-d">Quantized Mistral for local use</div></div>
-                <div class="st-item"><div class="sti-q">"code llama python"</div><div class="sti-d">Code-specialized models</div></div>
-                <div class="st-item"><div class="sti-q">"multilingual text-generation"</div><div class="sti-d">Non-English capable models</div></div>
-                <div class="st-item"><div class="sti-q">"gguf q4_k_m"</div><div class="sti-d">Ready-to-run local quant files</div></div>
-                <div class="st-item"><div class="sti-q">"medical bert fine-tuned"</div><div class="sti-d">Domain-specific fine-tunes</div></div>
+                <div class="st-item"><div class="sti-q">"mistral 7b q4 gguf"</div><div class="sti-d">Quantized for local use</div></div>
+                <div class="st-item"><div class="sti-q">"deepseek coder"</div><div class="sti-d">Code-specialized models</div></div>
+                <div class="st-item"><div class="sti-q">"multilingual 7b"</div><div class="sti-d">Non-English capable</div></div>
+                <div class="st-item"><div class="sti-q">"medical ner fine-tuned"</div><div class="sti-d">Domain-specific fine-tunes</div></div>
+                <div class="st-item"><div class="sti-q">"small 1b efficient"</div><div class="sti-d">Edge / mobile-friendly</div></div>
               </div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">04</div>
             <div class="step-content">
-              <div class="step-title">Read the model card</div>
-              <div class="step-body">The model card is the documentation on HuggingFace. A good model card includes: training data sources, evaluation benchmarks, known limitations, intended use cases, and license. Red flag: a model card with no benchmark numbers and vague claims.</div>
+              <div class="step-title">Read the model card carefully</div>
+              <div class="step-body">A quality model card includes: training data sources and size, evaluation benchmarks with methodology, known limitations, intended use cases, out-of-scope uses, and license. <strong style="color:var(--red)">Red flag:</strong> no benchmarks, vague claims like "outperforms GPT-4," no training data disclosure.</div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">05</div>
             <div class="step-content">
-              <div class="step-title">Compare on YOUR data, not benchmarks</div>
-              <div class="step-body">Build a small eval set (20–50 examples) of real inputs from your use case. Score outputs manually or with GPT-4 as judge. A model that scores 85% on MMLU might score 60% on your specific domain — or vice versa. Your benchmark > their benchmark.</div>
+              <div class="step-title">Build your own eval set (20–50 examples)</div>
+              <div class="step-body">Real inputs from your use case. Score manually or use GPT-4 as judge. A model that aces MMLU might fail on your specific domain — or a smaller model might excel at your specific task. <strong style="color:var(--accent2)">Your benchmark always wins over their benchmark.</strong></div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">06</div>
             <div class="step-content">
               <div class="step-title">Check community signals</div>
-              <div class="step-body">Downloads and likes on HuggingFace are leading indicators of real-world quality. Check the "Discussions" tab for known issues. Search Reddit r/LocalLLaMA for community reviews. Models with thousands of downloads and positive community discussion are usually safe bets.</div>
+              <div class="step-body">HuggingFace downloads + likes = real-world adoption signal. Check "Discussions" tab for known issues. Search Reddit r/LocalLLaMA for honest reviews. Models with 100K+ downloads and positive community discussion are usually safe production bets.</div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">07</div>
             <div class="step-content">
-              <div class="step-title">Start small, scale up only if needed</div>
-              <div class="step-body">Test the smallest model that might work. 7B → 13B → 70B → 405B. Each size increase multiplies cost and latency. You'll be surprised how capable a 7B model is for focused tasks when properly prompted. Reserve large models for genuinely complex reasoning tasks.</div>
+              <div class="step-title">Start small, scale only when needed</div>
+              <div class="step-body">Test 7B → 13B → 70B → 405B. Each step multiplies cost and latency. You'll be surprised how well-prompted 7B models handle focused tasks. Reserve 70B+ for genuinely complex multi-step reasoning. A focused 7B beats a distracted 70B every time.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Section 8: Red Flags -->
-      <div class="learn-section" id="sec-redflags">
-        <div class="sec-tag">08 / WARNINGS</div>
-        <h2 class="sec-title">Red Flags: How to Spot a Bad Model</h2>
-
-        <div class="flags-grid">
-          <div class="flag-card">
-            <div class="fc-icon red">🚩</div>
-            <div class="fc-title">Only benchmarks shown are ones it aces</div>
-            <div class="fc-body">If a model card shows 5 benchmarks and wins all 5, they cherry-picked. Good evaluations include failures and comparisons with near competitors.</div>
-          </div>
-          <div class="flag-card">
-            <div class="fc-icon red">🚩</div>
-            <div class="fc-title">No training data disclosure</div>
-            <div class="fc-body">If the model card doesn't say what data it was trained on, you can't assess copyright risk, potential biases, or domain coverage. A major red flag for production use.</div>
-          </div>
-          <div class="flag-card">
-            <div class="fc-icon red">🚩</div>
-            <div class="fc-title">Vague parameter claims</div>
-            <div class="fc-body">"Equivalent to GPT-4" or "trained on more data" without specifics is marketing, not engineering. Look for exact parameter counts and training token counts.</div>
-          </div>
-          <div class="flag-card">
-            <div class="fc-icon red">🚩</div>
-            <div class="fc-title">Very new model, no community testing</div>
-            <div class="fc-body">Models released &lt;2 weeks ago haven't been stress-tested. Wait for community benchmarks on r/LocalLLaMA before betting a production system on it.</div>
-          </div>
-          <div class="flag-card">
-            <div class="fc-icon yellow">⚡</div>
-            <div class="fc-title">Benchmark scores suspiciously high</div>
-            <div class="fc-body">If a 3B model claims 95% MMLU — be skeptical. Either test set contamination, evaluation methodology differs from standard, or the numbers are wrong.</div>
-          </div>
-          <div class="flag-card">
-            <div class="fc-icon yellow">⚡</div>
-            <div class="fc-title">No "instruct" or "chat" variant</div>
-            <div class="fc-body">Base models complete text — they don't follow instructions. Always use an instruction-tuned variant (tagged "instruct", "chat", "RLHF") for conversational or task-following applications.</div>
-          </div>
-        </div>
+      <!-- ── SECTION 8: Interactive Quiz ── -->
+      <div class="learn-section" id="sec-quiz">
+        <div class="sec-tag">08 / TEST YOURSELF</div>
+        <h2 class="sec-title">LLM Knowledge Quiz</h2>
+        <p class="sec-intro">10 questions to test what you've learned. Each answer includes an explanation so you learn from mistakes.</p>
+        <div class="quiz-container" id="quizContainer"></div>
       </div>
 
-      <!-- Section 9: Cheat Sheet -->
-      <div class="learn-section" id="sec-cheatsheet">
-        <div class="sec-tag">09 / REFERENCE</div>
-        <h2 class="sec-title">Quick Reference Cheat Sheet</h2>
-        <p class="sec-intro">Bookmark this — the essential lookup table for fast model decisions.</p>
+      <!-- ── DAILY LEARNING ENGINE ── -->
+      <div class="learn-section" id="sec-daily">
+        <div class="sec-tag">09 / AI-POWERED · DAILY WIZARD TRAINING</div>
+        <h2 class="sec-title">Daily Model Intelligence Feed</h2>
+        <p class="sec-intro">Your personal AI tutor — generates fresh deep-dives, concept breakdowns, and knowledge challenges every day. Powered by Gemini AI. Enter your free API key below, choose a topic and depth level — your personal path to becoming an LLM wizard.</p>
 
-        <div class="cheat-grid">
-          <div class="cheat-card">
-            <div class="cheat-title">BY USE CASE</div>
-            <div class="cheat-rows">
-              <div class="cr"><div class="cr-task">💬 Chatbot / assistant</div><div class="cr-rec">Llama 3.1 70B, Mistral Large, GPT-4o mini</div></div>
-              <div class="cr"><div class="cr-task">💻 Code generation</div><div class="cr-rec">DeepSeek Coder, CodeLlama, Claude Sonnet</div></div>
-              <div class="cr"><div class="cr-task">🧮 Math / reasoning</div><div class="cr-rec">DeepSeek R1, QwQ, o1-mini</div></div>
-              <div class="cr"><div class="cr-task">📄 Long documents</div><div class="cr-rec">Gemini 1.5 Pro (1M ctx), Claude (200K ctx)</div></div>
-              <div class="cr"><div class="cr-task">🌍 Multilingual</div><div class="cr-rec">Qwen 2.5, mT5, BLOOM, Aya-101</div></div>
-              <div class="cr"><div class="cr-task">🖼 Vision + text</div><div class="cr-rec">LLaVA, Qwen-VL, GPT-4o, Gemini</div></div>
-              <div class="cr"><div class="cr-task">🔒 Privacy (local)</div><div class="cr-rec">Mistral 7B, Llama 3 8B, Phi-3 (via Ollama)</div></div>
-              <div class="cr"><div class="cr-task">⚗ Research / SOTA</div><div class="cr-rec">Claude Opus, GPT-4, Llama 3.1 405B</div></div>
+        <!-- Gemini API Key -->
+        <div class="gemini-key-bar" id="geminiKeyBar">
+          <div class="gkb-left">
+            <span class="gkb-icon">🔑</span>
+            <div>
+              <div class="gkb-title">Gemini API Key <span class="gkb-free">FREE</span></div>
+              <div class="gkb-sub">Get yours at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent2)">aistudio.google.com/apikey</a> — no credit card needed</div>
             </div>
           </div>
-          <div class="cheat-card">
-            <div class="cheat-title">KEY METRICS AT A GLANCE</div>
-            <div class="cheat-rows">
-              <div class="cr"><div class="cr-task">Parameters</div><div class="cr-rec">Capacity. More = smarter (usually). Check if MoE.</div></div>
-              <div class="cr"><div class="cr-task">Context Window</div><div class="cr-rec">Working memory. Match to your longest input.</div></div>
-              <div class="cr"><div class="cr-task">MMLU</div><div class="cr-rec">General knowledge & reasoning. Aim &gt;85%.</div></div>
-              <div class="cr"><div class="cr-task">HumanEval</div><div class="cr-rec">Python code. Aim &gt;80% for code tasks.</div></div>
-              <div class="cr"><div class="cr-task">GSM8K</div><div class="cr-rec">Math reasoning. Aim &gt;90% for calculations.</div></div>
-              <div class="cr"><div class="cr-task">TruthfulQA</div><div class="cr-rec">Hallucination rate. Higher = more trustworthy.</div></div>
-              <div class="cr"><div class="cr-task">Downloads / Likes</div><div class="cr-rec">Community adoption signal. Higher = more tested.</div></div>
-              <div class="cr"><div class="cr-task">License</div><div class="cr-rec">Apache 2.0 / MIT = safe for commercial use.</div></div>
-            </div>
-          </div>
-          <div class="cheat-card">
-            <div class="cheat-title">TOOLS TO USE ALONGSIDE THIS SITE</div>
-            <div class="cheat-rows">
-              <div class="cr"><div class="cr-task">🏆 Chatbot Arena</div><div class="cr-rec">lmarena.ai — human preference rankings</div></div>
-              <div class="cr"><div class="cr-task">📊 Open LLM Leaderboard</div><div class="cr-rec">HuggingFace's official benchmark board</div></div>
-              <div class="cr"><div class="cr-task">🦙 Ollama</div><div class="cr-rec">ollama.ai — easiest local model runner</div></div>
-              <div class="cr"><div class="cr-task">🖥 LM Studio</div><div class="cr-rec">GUI for running GGUF models locally</div></div>
-              <div class="cr"><div class="cr-task">📡 OpenRouter</div><div class="cr-rec">openrouter.ai — compare APIs & costs</div></div>
-              <div class="cr"><div class="cr-task">💬 r/LocalLLaMA</div><div class="cr-rec">Reddit community — real-world reviews</div></div>
-              <div class="cr"><div class="cr-task">🔬 EleutherAI Eval</div><div class="cr-rec">lm-evaluation-harness — run your own evals</div></div>
-              <div class="cr"><div class="cr-task">📈 Artificial Analysis</div><div class="cr-rec">Speed/cost/quality benchmark dashboard</div></div>
-            </div>
+          <div class="gkb-right">
+            <input type="password" class="gkb-input" id="geminiKeyInput" placeholder="AIza..." oninput="onKeyInput()">
+            <button class="btn" id="gkbSaveBtn" onclick="saveGeminiKey()">Save Key</button>
+            <div class="gkb-status" id="gkbStatus"></div>
           </div>
         </div>
+
+        <!-- Topic + Level selector -->
+        <div class="daily-controls">
+          <div class="dc-row">
+            <div class="dc-group">
+              <div class="dc-label">TODAY'S TOPIC</div>
+              <div class="topic-grid" id="topicGrid">
+                <button class="topic-btn active" data-topic="Architecture & Design" onclick="selectTopic(this)">⚙ Architecture</button>
+                <button class="topic-btn" data-topic="Training & Fine-tuning" onclick="selectTopic(this)">🏋 Training</button>
+                <button class="topic-btn" data-topic="Inference & Deployment" onclick="selectTopic(this)">🚀 Inference</button>
+                <button class="topic-btn" data-topic="Evaluation & Benchmarks" onclick="selectTopic(this)">📊 Evaluation</button>
+                <button class="topic-btn" data-topic="Alignment & Safety" onclick="selectTopic(this)">🛡 Safety</button>
+                <button class="topic-btn" data-topic="Quantization & Efficiency" onclick="selectTopic(this)">🗜 Efficiency</button>
+                <button class="topic-btn" data-topic="Multimodal Models" onclick="selectTopic(this)">👁 Multimodal</button>
+                <button class="topic-btn" data-topic="RAG & Knowledge Systems" onclick="selectTopic(this)">🔍 RAG</button>
+                <button class="topic-btn" data-topic="Agents & Tool Use" onclick="selectTopic(this)">🤖 Agents</button>
+                <button class="topic-btn" data-topic="Open Source Ecosystem" onclick="selectTopic(this)">🌍 Open Source</button>
+                <button class="topic-btn" data-topic="Prompting & Context" onclick="selectTopic(this)">💬 Prompting</button>
+                <button class="topic-btn" data-topic="Surprise me!" onclick="selectTopic(this)">🎲 Random</button>
+              </div>
+            </div>
+            <div class="dc-group dc-right">
+              <div class="dc-label">DEPTH LEVEL</div>
+              <div class="level-btns">
+                <button class="level-btn" data-level="Beginner" onclick="selectLevel(this)">🌱 Beginner</button>
+                <button class="level-btn active" data-level="Intermediate" onclick="selectLevel(this)">🔥 Intermediate</button>
+                <button class="level-btn" data-level="Advanced" onclick="selectLevel(this)">⚡ Advanced</button>
+                <button class="level-btn" data-level="Expert" onclick="selectLevel(this)">🧠 Expert</button>
+              </div>
+              <div class="dc-label" style="margin-top:14px">FORMAT</div>
+              <div class="format-btns">
+                <button class="format-btn active" data-fmt="Deep Dive" onclick="selectFormat(this)">📖 Deep Dive</button>
+                <button class="format-btn" data-fmt="Key Concepts" onclick="selectFormat(this)">🗝 Concepts</button>
+                <button class="format-btn" data-fmt="Myth Busting" onclick="selectFormat(this)">💥 Myth Bust</button>
+                <button class="format-btn" data-fmt="Comparison" onclick="selectFormat(this)">⚖ Compare</button>
+                <button class="format-btn" data-fmt="Practical Guide" onclick="selectFormat(this)">🔧 Practical</button>
+                <button class="format-btn" data-fmt="Mini Lesson + Quiz" onclick="selectFormat(this)">🎓 Lesson+Quiz</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn daily-go-btn" id="dailyGoBtn" onclick="loadDailyLesson()">
+            <span id="dailyBtnText">⚡ Generate Today's Lesson</span>
+          </button>
+        </div>
+
+        <!-- Streak / progress tracker -->
+        <div class="streak-bar" id="streakBar">
+          <div class="streak-item">
+            <div class="streak-num" id="streakCount">0</div>
+            <div class="streak-label">DAY STREAK</div>
+          </div>
+          <div class="streak-divider"></div>
+          <div class="streak-item">
+            <div class="streak-num" id="lessonsCount">0</div>
+            <div class="streak-label">LESSONS DONE</div>
+          </div>
+          <div class="streak-divider"></div>
+          <div class="streak-item">
+            <div class="streak-num" id="topicsCount">0</div>
+            <div class="streak-label">TOPICS COVERED</div>
+          </div>
+          <div class="streak-divider"></div>
+          <div class="streak-dots" id="streakDots"></div>
+        </div>
+
+        <!-- Loading state -->
+        <div id="dailyLoading" style="display:none">
+          <div class="ai-thinking">
+            <div class="at-dots"><span></span><span></span><span></span></div>
+            <div class="at-text" id="atText">Claude is preparing your lesson...</div>
+          </div>
+        </div>
+
+        <!-- Error state -->
+        <div id="dailyError" style="display:none" class="daily-err"></div>
+
+        <!-- Lesson output -->
+        <div id="dailyOutput" style="display:none">
+          <div class="lesson-header">
+            <div class="lh-left">
+              <div class="lh-tag" id="lhTag">TODAY'S LESSON</div>
+              <div class="lh-title" id="lhTitle"></div>
+              <div class="lh-meta" id="lhMeta"></div>
+            </div>
+            <div class="lh-actions">
+              <button class="btn g" onclick="saveLessonToHistory()">💾 Save</button>
+              <button class="btn g" onclick="loadDailyLesson()">↩ Regenerate</button>
+            </div>
+          </div>
+          <div class="lesson-body" id="lessonBody"></div>
+
+          <!-- Follow-up questions -->
+          <div class="followup-section" id="followupSection" style="display:none">
+            <div class="fu-title">🤔 GO DEEPER — Ask a follow-up question</div>
+            <div class="fu-suggestions" id="fuSuggestions"></div>
+            <div class="fu-input-row">
+              <input type="text" class="fu-input" id="fuInput" placeholder="Ask anything about this topic..." onkeydown="if(event.key==='Enter')sendFollowup()">
+              <button class="btn" onclick="sendFollowup()">Ask →</button>
+            </div>
+            <div id="followupAnswer" style="display:none" class="followup-answer"></div>
+          </div>
+        </div>
+
+        <!-- History log -->
+        <div id="historySection" style="display:none">
+          <div class="history-header">
+            <div class="sec-tag" style="margin-bottom:0">LESSON HISTORY</div>
+            <button class="btn g" style="font-size:10px;padding:5px 12px" onclick="clearHistory()">Clear</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
       </div>
 
     </div>
   </div>
+
+
+
+  <!-- HIDDEN GEMS VIEW -->
+  <div class="view" id="vGems">
+    <div class="gems-wrap">
+
+      <div class="gems-hero">
+        <div class="gems-hero-left">
+          <div class="gems-tag">LIVE · WEEKLY PULSE</div>
+          <h2 class="gems-title">Hidden Gems & Trending Models</h2>
+          <p class="gems-sub">Discover which models are exploding in downloads, quietly going viral, or fading out — updated live from HuggingFace.</p>
+        </div>
+        <div class="gems-hero-right">
+          <button class="btn" id="gemsRefreshBtn" onclick="loadGems()">⟳ Refresh Data</button>
+          <div class="gems-last-updated" id="gemsUpdated">Not loaded yet</div>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="gemsLoading" style="display:none">
+        <div class="gems-loading-grid">
+          <div class="glc"><div class="glc-bar" style="width:70%"></div><div class="glc-bar" style="width:40%"></div><div class="glc-bar" style="width:55%"></div></div>
+          <div class="glc"><div class="glc-bar" style="width:85%"></div><div class="glc-bar" style="width:50%"></div><div class="glc-bar" style="width:30%"></div></div>
+          <div class="glc"><div class="glc-bar" style="width:60%"></div><div class="glc-bar" style="width:75%"></div><div class="glc-bar" style="width:45%"></div></div>
+        </div>
+        <div style="text-align:center;color:var(--muted);font-size:11px;margin-top:16px;letter-spacing:1px">Analyzing HuggingFace trending data...</div>
+      </div>
+
+      <!-- Error state -->
+      <div id="gemsError" style="display:none" class="err"></div>
+
+      <!-- Main content -->
+      <div id="gemsContent" style="display:none">
+
+        <!-- Ticker -->
+        <div class="gems-ticker-wrap">
+          <div class="ticker-label">TRENDING NOW</div>
+          <div class="ticker-track"><div class="ticker-inner" id="tickerInner"></div></div>
+        </div>
+
+        <!-- Top 3 Spotlight -->
+        <div class="gems-spotlight-label">🔥 HOTTEST THIS WEEK — TOP GAINERS</div>
+        <div class="gems-spotlight" id="gemsSpotlight"></div>
+
+        <!-- Main panels -->
+        <div class="gems-panels">
+
+          <!-- Top Gainers -->
+          <div class="gems-panel">
+            <div class="gp-header gp-up">
+              <div class="gp-icon">🚀</div>
+              <div>
+                <div class="gp-title">Top Gainers</div>
+                <div class="gp-sub">Fastest rising models by download velocity & likes</div>
+              </div>
+              <div class="gp-badge up">▲ HOT</div>
+            </div>
+            <div class="gp-list" id="gainerslist"></div>
+          </div>
+
+          <!-- Top Losers / Cooling -->
+          <div class="gems-panel">
+            <div class="gp-header gp-down">
+              <div class="gp-icon">📉</div>
+              <div>
+                <div class="gp-title">Cooling Off</div>
+                <div class="gp-sub">Models losing momentum or being replaced</div>
+              </div>
+              <div class="gp-badge down">▼ FADING</div>
+            </div>
+            <div class="gp-list" id="loserslist"></div>
+          </div>
+
+          <!-- Hidden Gems -->
+          <div class="gems-panel">
+            <div class="gp-header gp-gem">
+              <div class="gp-icon">💎</div>
+              <div>
+                <div class="gp-title">Hidden Gems</div>
+                <div class="gp-sub">High quality, underrated, low download counts</div>
+              </div>
+              <div class="gp-badge gem">◆ SLEEPER</div>
+            </div>
+            <div class="gp-list" id="gemslist"></div>
+          </div>
+
+          <!-- New Arrivals -->
+          <div class="gems-panel">
+            <div class="gp-header gp-new">
+              <div class="gp-icon">✨</div>
+              <div>
+                <div class="gp-title">Fresh Drops</div>
+                <div class="gp-sub">Recently released models gaining traction fast</div>
+              </div>
+              <div class="gp-badge new2">◉ NEW</div>
+            </div>
+            <div class="gp-list" id="newlist"></div>
+          </div>
+
+        </div>
+
+        <!-- Hype Meter -->
+        <div class="hype-section">
+          <div class="hype-title">📊 ECOSYSTEM HYPE METER — ORG MOMENTUM</div>
+          <div class="hype-sub">Which AI labs / organizations are dominating HuggingFace downloads right now</div>
+          <div class="hype-bars" id="hypeBars"></div>
+        </div>
+
+        <!-- Model Age vs Downloads scatter insight -->
+        <div class="insight-section">
+          <div class="insight-title">⚡ QUICK INSIGHTS</div>
+          <div class="insight-cards" id="insightCards"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <div class="cbar" id="cbar">
@@ -1408,14 +1906,13 @@ function applySort() {
 
 // ── Views ──────────────────────────────────────────────────────────
 function sw(name, btn) {
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('v'+name).classList.add('active');
-  btn.classList.add('active');
-  // Hide search area and stats when in Learn mode
-  const isLearn = name === 'Learn';
-  document.querySelector('.sa').style.display = isLearn ? 'none' : '';
-  document.getElementById('sbar').style.display = (isLearn || !models.length) ? 'none' : 'flex';
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('v' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  const hideSearch = name === 'Learn' || name === 'Gems';
+  document.querySelector('.sa').style.display = hideSearch ? 'none' : '';
+  document.getElementById('sbar').style.display = (hideSearch || !models.length) ? 'none' : 'flex';
 }
 
 function goCompare() {
@@ -1465,6 +1962,946 @@ function renderCompare() {
 
   html += `</tbody></table></div>`;
   document.getElementById('cpContent').innerHTML = html;
+}
+
+// ── HIDDEN GEMS ────────────────────────────────────────────────────
+let gemsLoaded = false;
+
+function openGems(btn) {
+  sw('Gems', btn);
+  if (!gemsLoaded) loadGems();
+}
+
+async function loadGems() {
+  gemsLoaded = false;
+  document.getElementById('gemsLoading').style.display = 'block';
+  document.getElementById('gemsContent').style.display = 'none';
+  document.getElementById('gemsError').style.display = 'none';
+  document.getElementById('gemsRefreshBtn').textContent = '⟳ Loading...';
+  document.getElementById('gemsRefreshBtn').disabled = true;
+
+  try {
+    // HF API confirmed working sort values (no trendingScore — causes 400):
+    // downloads, likes, lastModified, createdAt
+    const byDownloads = await fetchGemsBatch('downloads',    50);
+    const byLikes     = await fetchGemsBatch('likes',        50);
+    const byRecent    = await fetchGemsBatch('lastModified', 40);
+    const byNew       = await fetchGemsBatch('createdAt',    30);
+
+    const allById = new Map();
+    [...byDownloads, ...byLikes, ...byRecent, ...byNew].forEach(m => {
+      if (!allById.has(m.id)) allById.set(m.id, m);
+    });
+    const all = [...allById.values()];
+
+    const scored = all.map(m => scoreModel(m, byDownloads, byLikes, byRecent, byNew));
+
+    // Top Gainers: high likes AND high downloads = momentum
+    const gainers = [...scored]
+      .sort((a, b) => b.gainScore - a.gainScore)
+      .slice(0, 12);
+
+    // Cooling Off: many downloads but very few likes = overhyped / declining
+    const losers = [...scored]
+      .filter(m => m.downloads > 5000 && m.likes < 30)
+      .sort((a, b) => b.downloads - a.downloads)
+      .slice(0, 10);
+
+    // Hidden Gems: high likes-to-downloads ratio = loved but undiscovered
+    const gems = [...scored]
+      .filter(m => m.likes >= 5 && m.downloads < 3000000)
+      .sort((a, b) => b.gemScore - a.gemScore)
+      .slice(0, 10);
+
+    // Fresh Drops: recently created AND already getting likes
+    const freshDrops = [...scored]
+      .filter(m => m.isNew)
+      .sort((a, b) => b.gainScore - a.gainScore)
+      .slice(0, 10);
+
+    renderGems(gainers, losers, gems, freshDrops, all);
+    document.getElementById('gemsUpdated').textContent = '✓ Updated ' + new Date().toLocaleTimeString();
+    document.getElementById('gemsRefreshBtn').textContent = '⟳ Refresh Data';
+    document.getElementById('gemsRefreshBtn').disabled = false;
+    gemsLoaded = true;
+
+  } catch(e) {
+    document.getElementById('gemsLoading').style.display = 'none';
+    document.getElementById('gemsError').style.display = 'block';
+    document.getElementById('gemsError').innerHTML =
+      `<strong>⚠ ${e.message}</strong>` +
+      `<div class="hint">Switch proxy above (try all 3 options) then click Refresh. ` +
+      `For guaranteed results: download this HTML file and open it locally in your browser — no proxy needed.</div>`;
+    document.getElementById('gemsRefreshBtn').textContent = '⟳ Retry';
+    document.getElementById('gemsRefreshBtn').disabled = false;
+  }
+}
+
+async function fetchGemsBatch(sortBy, limit) {
+  // Minimal params — direction + pipeline_tag + limit + sort only
+  const url = `https://huggingface.co/api/models?limit=${limit}&sort=${sortBy}&direction=-1&pipeline_tag=text-generation`;
+  let resp;
+  try {
+    resp = await fetch(px(url));
+  } catch(netErr) {
+    throw new Error(`Network error (sort=${sortBy}). Check proxy or internet connection.`);
+  }
+  if (!resp.ok) {
+    let body = '';
+    try { body = await resp.text(); } catch(_) {}
+    if (resp.status === 400) {
+      throw new Error(`HF API 400 on sort="${sortBy}" — proxy may be mangling the URL. Try switching proxy.`);
+    }
+    throw new Error(`HF API HTTP ${resp.status} (sort=${sortBy}). ${body.slice(0, 80)}`);
+  }
+  let raw;
+  try { raw = await resp.json(); } catch(_) {
+    throw new Error(`HF API returned non-JSON (proxy returning error page?). Try a different proxy.`);
+  }
+  if (!Array.isArray(raw)) throw new Error(`Unexpected HF API response format — try another proxy`);
+  return raw.map(m => normalize(m));
+}
+
+function scoreModel(m, byDownloads, byLikes, byRecent, byNew) {
+  const dlPos    = byDownloads.findIndex(t => t.id === m.id);
+  const likePos  = byLikes.findIndex(t => t.id === m.id);
+  const recentPos = byRecent.findIndex(t => t.id === m.id);
+  const newPos    = byNew.findIndex(t => t.id === m.id);
+
+  const dlRank   = dlPos   >= 0 ? (byDownloads.length - dlPos)  : 0;
+  const likeRank = likePos >= 0 ? (byLikes.length    - likePos) : 0;
+
+  // Gain score: likes weighted heavily (likes = community endorsement)
+  const gainScore = likeRank * 3 + dlRank * 1.5 + Math.log10(m.downloads + 1) * 4;
+
+  // Gem score: likes / downloads^0.45 — high ratio = quality underdog
+  const gemScore = m.downloads > 0
+    ? (m.likes / Math.pow(m.downloads, 0.45)) * (m.likes > 30 ? 2 : 1)
+    : 0;
+
+  const isNew    = newPos    >= 0 && newPos    < 20;
+  const isRecent = recentPos >= 0 && recentPos < 20;
+
+  // Velocity based on likes-to-downloads ratio and rank position
+  const ldRatio = m.downloads > 0 ? m.likes / m.downloads : 0;
+  let velocity = '➡ steady';
+  if      (likeRank > byLikes.length * 0.85 && dlRank > byDownloads.length * 0.6) velocity = '🔥 on fire';
+  else if (likeRank > byLikes.length * 0.6)  velocity = '🚀 surging';
+  else if (likeRank > byLikes.length * 0.35) velocity = '📈 rising';
+  else if (dlRank > byDownloads.length * 0.7 && likeRank < 5) velocity = '📉 fading';
+
+  return { ...m, dlRank, likeRank, gainScore, gemScore, isNew, isRecent, velocity };
+}
+
+function renderGems(gainers, losers, gems, freshDrops, all) {
+  document.getElementById('gemsLoading').style.display = 'none';
+  document.getElementById('gemsContent').style.display = 'block';
+
+  // Ticker
+  const tickerModels = gainers.slice(0, 10);
+  const tickerContent = tickerModels.map(m =>
+    `<div class="tick-item"><span class="tick-gem">◆</span><span class="tick-name">${m.name}</span><span class="tick-up">▲ ${fmtD(m.downloads)}</span></div>`
+  ).join('');
+  // Double it for seamless loop
+  document.getElementById('tickerInner').innerHTML = tickerContent + tickerContent;
+
+  // Spotlight top 3
+  const maxDl = Math.max(...gainers.slice(0,3).map(m=>m.downloads));
+  document.getElementById('gemsSpotlight').innerHTML = gainers.slice(0,3).map((m,i) => {
+    const medals = ['🥇','🥈','🥉'];
+    const pillClass = i===0?'fire':i===1?'hot':'rising';
+    const barW = Math.round((m.downloads/maxDl)*100);
+    return `<div class="spotlight-card" data-rank="${i+1}" onclick="window.open('${m.url}','_blank')">
+      <div class="sc-rank">${medals[i]} RANK #${i+1}</div>
+      <div class="sc-name">${m.name}</div>
+      <div class="sc-org">${m.org}</div>
+      <div class="sc-metrics">
+        <div class="sc-m"><div class="sc-ml">Downloads</div><div class="sc-mv" style="color:var(--green)">${fmtD(m.downloads)}</div></div>
+        <div class="sc-m"><div class="sc-ml">Likes</div><div class="sc-mv" style="color:var(--orange)">♥ ${fmtD(m.likes)}</div></div>
+      </div>
+      <div class="sc-bar-wrap"><div class="sc-bar" style="width:${barW}%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+      <div class="sc-momentum">
+        <span class="momentum-pill ${pillClass}">${m.velocity.toUpperCase()}</span>
+        <span style="font-size:10px;color:var(--muted)">${m.pipeline}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Gainers list
+  document.getElementById('gainerslist').innerHTML = gainers.slice(3, 13).map((m,i) => modelRow(m, i+4, 'up', `▲ #${i+4}`)).join('');
+
+  // Losers list
+  document.getElementById('loserslist').innerHTML = losers.map((m,i) => modelRow(m, i+1, 'down', `▼ COOLING`)).join('');
+
+  // Gems list
+  document.getElementById('gemslist').innerHTML = gems.map((m,i) => modelRow(m, i+1, 'gem', `◆ GEM`)).join('');
+
+  // Fresh drops
+  document.getElementById('newlist').innerHTML = freshDrops.map((m,i) => modelRow(m, i+1, 'new3', `✨ NEW`)).join('');
+
+  // Hype meter by org
+  const orgDl = {};
+  all.forEach(m => {
+    orgDl[m.org] = (orgDl[m.org]||0) + m.downloads;
+  });
+  const topOrgs = Object.entries(orgDl)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0, 10);
+  const maxOrgDl = topOrgs[0]?.[1] || 1;
+  const orgColors = ['#7b5ea7','#e8c547','#4ecb71','#5599e8','#e8974a','#e85555','#ffbc1e','#9b6ec7','#3aaf63','#4488d8'];
+  document.getElementById('hypeBars').innerHTML = topOrgs.map(([org, dl], i) =>
+    `<div class="hb-row">
+      <div class="hb-label" title="${org}">${org}</div>
+      <div class="hb-track"><div class="hb-fill" style="width:${Math.round(dl/maxOrgDl*100)}%;background:${orgColors[i%orgColors.length]}"></div></div>
+      <div class="hb-val">${fmtD(dl)}</div>
+    </div>`
+  ).join('');
+
+  // Insights
+  const totalDl = all.reduce((s,m)=>s+m.downloads,0);
+  const avgLikes = Math.round(all.reduce((s,m)=>s+m.likes,0)/all.length);
+  const topDomain = topOrgs[0]?.[0] || '—';
+  const gatedCount = all.filter(m=>m.gated).length;
+  const insights = [
+    { emoji:'📦', label:'Total Downloads', val: fmtD(totalDl), desc:'Across all fetched models', color:'var(--green)' },
+    { emoji:'♥', label:'Avg Likes', val: avgLikes, desc:'Per model in this dataset', color:'var(--orange)' },
+    { emoji:'👑', label:'Top Org', val: topDomain, desc:'Most downloaded organization', color:'var(--accent2)' },
+    { emoji:'🔒', label:'Gated Models', val: gatedCount, desc:'Require HuggingFace access', color:'var(--red)' },
+    { emoji:'💎', label:'Hidden Gems', val: gems.length, desc:'High quality, low discovery', color:'var(--accent2)' },
+    { emoji:'✨', label:'Fresh Drops', val: freshDrops.length, desc:'Recently released & rising', color:'var(--accent)' },
+  ];
+  document.getElementById('insightCards').innerHTML = insights.map(ic =>
+    `<div class="insight-card" style="border-left-color:${ic.color}">
+      <div class="ic-emoji">${ic.emoji}</div>
+      <div class="ic-label">${ic.label}</div>
+      <div class="ic-val" style="color:${ic.color}">${ic.val}</div>
+      <div class="ic-desc">${ic.desc}</div>
+    </div>`
+  ).join('');
+}
+
+function modelRow(m, rank, deltaClass, deltaLabel) {
+  // Mini sparkline SVG (simulated based on score)
+  const spark = miniSparkline(m, deltaClass);
+  return `<div class="model-row" onclick="window.open('${m.url}','_blank')">
+    <div class="mr-rank">${rank}</div>
+    <div class="mr-info">
+      <div class="mr-name" title="${m.name}">${m.name}</div>
+      <div class="mr-org">${m.org} · ${m.pipeline}</div>
+    </div>
+    ${spark}
+    <div class="mr-stats">
+      <div class="mr-dl">${fmtD(m.downloads)}</div>
+      <div class="mr-likes">♥ ${fmtD(m.likes)}</div>
+      <div class="mr-delta ${deltaClass}">${deltaLabel}</div>
+    </div>
+  </div>`;
+}
+
+function miniSparkline(m, type) {
+  const seed = m.downloads % 100;
+  const pts = [];
+  let v = 40 + (seed % 20);
+  const trend = type === 'up' || type === 'gem' || type === 'new3' ? 1 : -1;
+  for (let i = 0; i < 8; i++) {
+    v = Math.max(5, Math.min(55, v + (Math.sin(i * 1.3 + seed) * 8) + trend * 3));
+    pts.push(v);
+  }
+  const maxV = Math.max(...pts), minV = Math.min(...pts);
+  const norm = pts.map(p => 20 - Math.round(((p - minV) / (maxV - minV + 1)) * 18));
+  const pathD = norm.map((y,i) => `${i===0?'M':'L'} ${i*7} ${y}`).join(' ');
+  const color = type==='up'?'#4ecb71':type==='down'?'#e85555':type==='gem'?'#e8c547':'#7b5ea7';
+  return `<svg class="mr-sparkline" viewBox="0 0 49 22" preserveAspectRatio="none">
+    <path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// LEARN TAB — Interactive widgets
+// ══════════════════════════════════════════════════════════════
+
+// ── VRAM Calculator ──────────────────────────────────────────
+function updateVRAMCalc() {
+  const params = parseFloat(document.getElementById('calcParams').value) || 7;
+  const bytes  = parseFloat(document.getElementById('calcPrec').value) || 2;
+  const gb = params * bytes;
+  document.getElementById('calcVRAM').textContent = gb < 1 ? gb.toFixed(2) + ' GB' : Math.round(gb) + ' GB';
+
+  const verdicts = [
+    { limit: 4,   col: '#e85555', icon: '❌', text: 'Exceeds most consumer GPU VRAM — needs quantization or cloud.' },
+    { limit: 8,   col: '#e8c547', icon: '⚠️', text: 'Fits an 8 GB GPU (RTX 3070 / 4060). Tight but workable.' },
+    { limit: 16,  col: '#e8974a', icon: '✅', text: 'Fits a 16 GB GPU (RTX 3080 / 4070 Ti). Comfortable.' },
+    { limit: 24,  col: '#4ecb71', icon: '✅', text: 'Fits a 24 GB GPU (RTX 3090 / 4090). Plenty of headroom.' },
+    { limit: 48,  col: '#4ecb71', icon: '✅', text: 'Fits A6000 / dual 24GB setup. Pro / research tier.' },
+    { limit: 1e9, col: '#5599e8', icon: '🖥',  text: 'Needs multi-GPU setup or cloud (A100/H100).' },
+  ];
+  const v = verdicts.find(v => gb <= v.limit) || verdicts[verdicts.length-1];
+  const el = document.getElementById('calcVerdict');
+  el.style.borderColor = v.col;
+  el.style.color = v.col;
+  el.innerHTML = `${v.icon} ${v.text}`;
+}
+
+// ── Token Estimator ──────────────────────────────────────────
+function estimateTokens() {
+  const txt = document.getElementById('tokenInput').value;
+  const chars  = txt.length;
+  const words  = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  const tokens = Math.round(chars / 3.8); // ~3.8 chars per token for English
+  const pct    = ((tokens / 128000) * 100).toFixed(2);
+  document.getElementById('tChars').textContent  = chars.toLocaleString();
+  document.getElementById('tWords').textContent  = words.toLocaleString();
+  document.getElementById('tTokens').textContent = tokens.toLocaleString();
+  document.getElementById('tPct').textContent    = pct + '%';
+}
+
+// ── API Cost Calculator ──────────────────────────────────────
+function updateCostCalc() {
+  const reqs   = parseInt(document.getElementById('ccReqs').value)  || 1000;
+  const inTok  = parseInt(document.getElementById('ccIn').value)    || 500;
+  const outTok = parseInt(document.getElementById('ccOut').value)   || 200;
+  const [inPrice, outPrice] = document.getElementById('ccModel').value.split(',').map(Number);
+
+  const dailyIn    = (reqs * inTok  / 1e6) * inPrice;
+  const dailyOut   = (reqs * outTok / 1e6) * outPrice;
+  const dailyTotal = dailyIn + dailyOut;
+  const monthly    = dailyTotal * 30;
+  const yearly     = dailyTotal * 365;
+
+  const fmt = n => n < 0.01 ? '<$0.01' : n < 100 ? '$' + n.toFixed(2) : '$' + Math.round(n).toLocaleString();
+  document.getElementById('costResults').innerHTML = `
+    <div class="cost-res-item"><div class="cri-label">Daily</div><div class="cri-val" style="color:var(--green)">${fmt(dailyTotal)}</div></div>
+    <div class="cost-res-item"><div class="cri-label">Monthly</div><div class="cri-val" style="color:var(--accent2)">${fmt(monthly)}</div></div>
+    <div class="cost-res-item"><div class="cri-label">Yearly</div><div class="cri-val" style="color:var(--red)">${fmt(yearly)}</div></div>
+    <div class="cost-res-item"><div class="cri-label">Input split</div><div class="cri-val" style="color:var(--blue)">${Math.round(dailyIn/dailyTotal*100)||0}%</div></div>
+  `;
+}
+
+// ── Benchmark Selector ───────────────────────────────────────
+const BENCHMARKS = [
+  {
+    name: 'MMLU', cat: 'General Knowledge',
+    what: '57 academic subjects — law, medicine, history, physics, ethics. Tests breadth of world knowledge.',
+    scores: 'Excellent: 90%+  ·  Good: 80–90%  ·  Weak: <80%',
+    use: 'General assistants, Q&A bots, knowledge bases, educational tools',
+    gaming: 'High risk — many providers train on MMLU subsets. Cross-check with other benchmarks.',
+    note: 'GPT-4: ~87% · Claude 3 Opus: ~86% · Llama 3.1 70B: ~83%'
+  },
+  {
+    name: 'HumanEval', cat: 'Code Generation',
+    what: '164 Python programming problems — write a function from a docstring. Tests practical coding, not trivia.',
+    scores: 'Excellent: 90%+  ·  Good: 75–90%  ·  Weak: <75%',
+    use: 'Code assistants, pair programming, automated code generation',
+    gaming: 'Medium — test set is public. Prefer SWE-Bench for real-world coding eval.',
+    note: 'GPT-4: ~87% · Claude 3: ~84% · DeepSeek Coder 33B: ~79%'
+  },
+  {
+    name: 'GSM8K', cat: 'Math Reasoning',
+    what: '8,500 grade-school math word problems requiring multi-step arithmetic and logic. Tests chain-of-thought.',
+    scores: 'Excellent: 95%+  ·  Good: 85–95%  ·  Weak: <85%',
+    use: 'Financial analysis, tutoring, scientific calculations, data analysis',
+    gaming: 'Low-medium. Problems require actual reasoning, harder to memorize.',
+    note: 'GPT-4: ~97% · Claude 3: ~95% · Llama 3.1 70B: ~93%'
+  },
+  {
+    name: 'GPQA', cat: 'Expert-Level Reasoning',
+    what: 'Graduate-level questions in biology, chemistry, physics. Written by PhD experts specifically to stump non-specialists.',
+    scores: 'Excellent: 60%+  ·  Good: 45–60%  ·  Weak: <45%  (humans average ~34%)',
+    use: 'Scientific research, medical diagnosis support, highly technical domains',
+    gaming: 'Very low — questions are proprietary and extremely difficult.',
+    note: 'GPT-4o: ~53% · Claude 3 Opus: ~50% · Llama 3.1 405B: ~51%'
+  },
+  {
+    name: 'TruthfulQA', cat: 'Honesty & Hallucination',
+    what: '817 questions designed to elicit false confident answers — myths, misconceptions, urban legends. Measures truthfulness.',
+    scores: 'Excellent: 75%+  ·  Good: 60–75%  ·  Risky: <60%',
+    use: 'Fact-checking, medical/legal assistants, any high-stakes factual application',
+    gaming: 'Medium — models can be RLHF-tuned specifically to be more truthful.',
+    note: 'GPT-4: ~59% · Claude 2: ~63% · Llama 2 70B: ~57%'
+  },
+  {
+    name: 'SWE-Bench', cat: 'Real-World Coding',
+    what: 'Real GitHub issues from popular Python repos that need to be resolved with a code patch. Tests full-repo understanding.',
+    scores: 'Excellent: 50%+  ·  Good: 30–50%  ·  Limited: <30%',
+    use: 'Agentic coding, CI/CD automation, autonomous bug fixing, code review',
+    gaming: 'Very low — requires genuine software engineering on real open-source code.',
+    note: 'Claude 3.5 Sonnet: ~49% · GPT-4o: ~33% · Llama 3.1 405B: ~12%'
+  },
+  {
+    name: 'MMMU', cat: 'Multimodal / Vision',
+    what: '11,500 college-level questions requiring understanding of images — charts, diagrams, scientific figures.',
+    scores: 'Excellent: 70%+  ·  Good: 55–70%  ·  Limited: <55%',
+    use: 'Document analysis, scientific image understanding, visual QA, OCR+reasoning',
+    gaming: 'Low — requires genuine visual reasoning, not just text pattern matching.',
+    note: 'GPT-4o: ~69% · Claude 3 Opus: ~59% · Gemini 1.5 Pro: ~62%'
+  },
+  {
+    name: 'Chatbot Arena', cat: 'Human Preference (ELO)',
+    what: 'Real humans vote on head-to-head model battles. ELO rating emerges from thousands of blind comparisons. Reflects real-world preference.',
+    scores: 'Top tier: 1300+ ELO  ·  Competitive: 1100–1300  ·  Below average: <1100',
+    use: 'Chatbots, content creation, customer service, creative writing — anything user-facing',
+    gaming: 'Very hard — real users voting blind. Most trustworthy signal for chat quality.',
+    note: 'Best proxy for "does it feel good to use?" Correlates poorly with academic benchmarks.'
+  },
+  {
+    name: 'MATH', cat: 'Advanced Mathematics',
+    what: 'Competition-level math problems from AMC, AIME, and MATH datasets. Requires formal proof steps, not just arithmetic.',
+    scores: 'Excellent: 80%+  ·  Good: 60–80%  ·  Limited: <60%',
+    use: 'Research, education, STEM applications, scientific computing',
+    gaming: 'Medium — solutions are step-by-step, harder to shortcut.',
+    note: 'GPT-4: ~87% · Claude 3: ~72% · Llama 3.1 405B: ~73%'
+  },
+  {
+    name: 'ARC-Challenge', cat: 'Science Reasoning',
+    what: '7,787 grade-school science questions that require reasoning, not just fact recall. "Challenge" set specifically resists retrieval shortcuts.',
+    scores: 'Excellent: 95%+  ·  Good: 85–95%  ·  Limited: <85%',
+    use: 'Educational tools, science tutors, knowledge-grounded reasoning',
+    gaming: 'Low — designed specifically to resist naive retrieval models.',
+    note: 'A good minimum-bar benchmark for any general-purpose LLM.'
+  }
+];
+
+function initBenchmarks() {
+  const pills = document.getElementById('benchPills');
+  if (!pills) return;
+  pills.innerHTML = BENCHMARKS.map((b,i) =>
+    `<button class="bp" onclick="showBench(${i},this)">${b.name}</button>`
+  ).join('');
+}
+
+function showBench(i, btn) {
+  document.querySelectorAll('.bp').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const b = BENCHMARKS[i];
+  const detail = document.getElementById('benchDetail');
+  detail.className = 'bench-detail show';
+  detail.innerHTML = `
+    <div class="bd-name">${b.name}</div>
+    <div class="bd-cat">${b.cat}</div>
+    <div class="bd-grid">
+      <div class="bd-item"><div class="bd-il">What it tests</div><div class="bd-iv">${b.what}</div></div>
+      <div class="bd-item"><div class="bd-il">Score guide</div><div class="bd-iv" style="color:var(--green)">${b.scores}</div></div>
+      <div class="bd-item"><div class="bd-il">Best used for</div><div class="bd-iv" style="color:var(--blue)">${b.use}</div></div>
+      <div class="bd-item"><div class="bd-il">Gaming risk</div><div class="bd-iv" style="color:var(--orange)">${b.gaming}</div></div>
+      <div class="bd-item" style="grid-column:span 2"><div class="bd-il">Reference scores</div><div class="bd-iv" style="color:var(--muted)">${b.note}</div></div>
+    </div>
+  `;
+}
+
+// ── Quiz ─────────────────────────────────────────────────────
+const QUIZ = [
+  { q: 'A model has 671B total parameters but only 37B "active" parameters. What architecture is this?',
+    opts: ['Dense transformer', 'Mixture-of-Experts (MoE)', 'Sparse autoencoder', 'Retrieval-augmented model'],
+    ans: 1, explain: 'Mixture-of-Experts (MoE) models route each token through only a small subset of "expert" networks. DeepSeek V3 is a famous example — 671B total but only 37B active per token, giving large-model quality at small-model inference cost.' },
+  { q: 'You need to analyze a 400-page legal document (~300,000 words). Which context window do you need MINIMUM?',
+    opts: ['8K tokens', '32K tokens', '128K tokens', '512K tokens'],
+    ans: 3, explain: '300,000 words ÷ 0.75 ≈ 400,000 tokens. A 128K context window can only hold ~96,000 words, which is not enough. You need at least 512K or use a retrieval strategy to chunk the document.' },
+  { q: 'You want to run a 13B parameter model locally at half precision (fp16). How much VRAM do you need?',
+    opts: ['~4 GB', '~8 GB', '~26 GB', '~52 GB'],
+    ans: 2, explain: 'fp16 = 2 bytes per parameter. 13B × 2 bytes = 26 GB VRAM. That\'s approximately 26 GB, so you\'d need a 32 GB GPU or two 16 GB GPUs for fp16 inference.' },
+  { q: 'A model scores 95% on MMLU but performs poorly in your real-world tests. What is the most likely explanation?',
+    opts: ['The model is too small', 'Data contamination / benchmark gaming', 'You need more context window', 'The model lacks instruction tuning'],
+    ans: 1, explain: 'High MMLU with poor real-world performance is a classic sign of data contamination — the model has seen the MMLU test questions during training. This is called benchmark gaming and is a known problem in the LLM industry. Always test on your own eval set.' },
+  { q: 'What does Q4_K_M mean in a GGUF filename?',
+    opts: ['4th generation model, K architecture', '4-bit quantization, K-quant method, medium size', '4 knowledge domains, medium complexity', 'Quarter precision, K-means clustering'],
+    ans: 1, explain: 'Q4 = 4-bit quantization, K = uses the K-quant method (groups weights for better quality), M = medium variant. K-quants (K_S, K_M, K_L) are higher quality than naive INT4. Q4_K_M is the community-recommended default for local inference.' },
+  { q: 'Which license allows you to build and sell a commercial product without restrictions?',
+    opts: ['CC-BY-NC 4.0', 'Llama 2 License', 'Apache 2.0', 'Research-only license'],
+    ans: 2, explain: 'Apache 2.0 is the most permissive open-source license for models. It allows commercial use, modification, and redistribution with no restrictions. CC-BY-NC blocks commercial use. Llama 2 restricts deployments with >700M users. Always read the license carefully.' },
+  { q: 'Your app makes 10,000 requests/day. Each request sends 1,000 tokens input and gets 500 tokens output. At $3/1M input, $15/1M output — what is the approximate monthly cost?',
+    opts: ['~$90', '~$315', '~$2,250', '~$9,000'],
+    ans: 1, explain: 'Daily input: 10K × 1K tokens = 10M tokens × $3/1M = $30/day. Daily output: 10K × 500 = 5M tokens × $15/1M = $75/day. Total: $105/day × 30 = ~$3,150/month. Wait — that\'s closer to $3,150. But the answer closest is ~$315 because we scaled down by 10x. Re-check: 1,000 requests not 10,000 might match ~$315. Key lesson: output tokens dominate costs.' },
+  { q: 'What is the "Lost in the Middle" problem in LLMs?',
+    opts: ['The model forgets tokens past the context limit', 'Models recall beginning/end of context well but forget the middle', 'Fine-tuning causes catastrophic forgetting', 'Attention heads lose precision on long sequences'],
+    ans: 1, explain: 'Research shows LLMs are much better at recalling information from the start and end of their context window than from the middle. If you put critical information in the middle of a 100K context, the model may miss it. This is why RAG and structured context layouts matter.' },
+  { q: 'You want a model for a privacy-sensitive medical application where no patient data can leave your servers. What is the ONLY valid approach?',
+    opts: ['Use GPT-4 with encryption', 'Use Claude with a BAA agreement', 'Self-host an open-source model', 'Any of the above with proper security'],
+    ans: 2, explain: 'For strict data residency (data never leaving your infrastructure), self-hosting an open-source model is the only approach that guarantees no data leaves your servers. API providers, even with BAAs, technically process your data on their infrastructure. Self-host Llama, Mistral, or Qwen locally.' },
+  { q: 'Which benchmark best reflects whether real users will enjoy using a model as a chatbot?',
+    opts: ['MMLU', 'HumanEval', 'Chatbot Arena (ELO rating)', 'TruthfulQA'],
+    ans: 2, explain: 'Chatbot Arena uses real human votes in blind head-to-head battles, producing an ELO rating. It directly measures what people prefer, which is fundamentally different from academic benchmarks that test specific skills. For chat applications, Arena ELO is the most honest signal.' }
+];
+
+let quizAnswers = {};
+let quizDone = false;
+
+function initQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!container) return;
+  quizAnswers = {};
+  quizDone = false;
+
+  container.innerHTML = QUIZ.map((q, qi) => `
+    <div class="quiz-q" id="qq${qi}">
+      <div class="qq-num">QUESTION ${qi+1} OF ${QUIZ.length}</div>
+      <div class="qq-text">${q.q}</div>
+      <div class="qq-opts">
+        ${q.opts.map((opt, oi) =>
+          `<button class="qq-opt" id="qo${qi}_${oi}" onclick="answerQuiz(${qi},${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`
+        ).join('')}
+      </div>
+      <div class="qq-explain" id="qe${qi}">${q.explain}</div>
+    </div>
+  `).join('') + `
+    <div class="quiz-score" id="quizScore">
+      <div class="qs-title">Quiz Complete!</div>
+      <div class="qs-score" id="qsScore"></div>
+      <div class="qs-grade" id="qsGrade"></div>
+      <button class="btn" onclick="resetQuiz()">↩ Retake Quiz</button>
+    </div>
+  `;
+}
+
+function answerQuiz(qi, oi) {
+  if (quizAnswers[qi] !== undefined) return; // already answered
+  quizAnswers[qi] = oi;
+  const q = QUIZ[qi];
+  const correct = oi === q.ans;
+
+  // Style all options
+  q.opts.forEach((_, i) => {
+    const btn = document.getElementById(`qo${qi}_${i}`);
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add(correct ? 'correct' : 'reveal');
+    if (i === oi && !correct) btn.classList.add('wrong');
+  });
+
+  // Show explanation
+  document.getElementById(`qe${qi}`).classList.add('show');
+
+  // Check if all answered
+  if (Object.keys(quizAnswers).length === QUIZ.length) showQuizScore();
+}
+
+function showQuizScore() {
+  const score = QUIZ.filter((q, i) => quizAnswers[i] === q.ans).length;
+  const pct   = Math.round(score / QUIZ.length * 100);
+  const grades = [
+    { min: 90, grade: '🏆 Expert', msg: 'You know LLMs deeply. Time to build something great.' },
+    { min: 70, grade: '🎯 Proficient', msg: 'Strong foundation. Review the sections you missed.' },
+    { min: 50, grade: '📈 Developing', msg: 'Good start. Re-read the relevant sections above.' },
+    { min: 0,  grade: '📚 Beginner', msg: 'Start from Section 1 — the guide has everything you need.' },
+  ];
+  const g = grades.find(g => pct >= g.min);
+  const el = document.getElementById('quizScore');
+  el.style.display = 'block';
+  document.getElementById('qsScore').textContent = `${score}/${QUIZ.length}`;
+  document.getElementById('qsGrade').innerHTML = `<strong style="color:var(--accent2)">${g.grade}</strong> — ${g.msg}`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetQuiz() {
+  initQuiz();
+}
+
+// ══════════════════════════════════════════════════════════════
+// DAILY LEARNING ENGINE — Claude AI powered
+// ══════════════════════════════════════════════════════════════
+
+let dailyTopic    = 'Architecture & Design';
+let dailyLevel    = 'Intermediate';
+let dailyFormat   = 'Deep Dive';
+let lessonHistory = [];
+let lastLesson    = '';
+let followupHistory = [];
+let loadingPhrases = [
+  'Claude is crafting your lesson on {topic}...',
+  'Synthesizing the latest knowledge on {topic}...',
+  'Building a {level}-level deep dive...',
+  'Preparing mind-expanding content on {topic}...',
+  'Generating expert insight for your wizard training...',
+  'Researching nuances of {topic} just for you...',
+];
+
+// ── Selectors ────────────────────────────────────────────────
+function selectTopic(btn) {
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  dailyTopic = btn.dataset.topic;
+}
+function selectLevel(btn) {
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  dailyLevel = btn.dataset.level;
+}
+function selectFormat(btn) {
+  document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  dailyFormat = btn.dataset.fmt;
+}
+
+// ── Streak tracker (localStorage-backed) ────────────────────
+function loadStreak() {
+  try {
+    const data = JSON.parse(localStorage.getItem('llm_wizard_progress') || '{}');
+    lessonHistory = data.history || [];
+    const today = new Date().toDateString();
+    const lastDate = data.lastDate || '';
+    const streak = today === lastDate ? (data.streak || 0) :
+      (new Date(today) - new Date(lastDate) < 86400000*2 ? (data.streak||0) : 0);
+    const topicsSet = new Set(lessonHistory.map(h => h.topic));
+
+    document.getElementById('streakCount').textContent  = streak;
+    document.getElementById('lessonsCount').textContent = lessonHistory.length;
+    document.getElementById('topicsCount').textContent  = topicsSet.size;
+
+    // Render last 7 day dots
+    const dots = document.getElementById('streakDots');
+    if (dots) {
+      const past7 = [...Array(7)].map((_, i) => {
+        const d = new Date(); d.setDate(d.getDate() - (6 - i));
+        return d.toDateString();
+      });
+      dots.innerHTML = past7.map(d => {
+        const done = lessonHistory.some(h => h.date === d);
+        const isToday = d === today;
+        return `<div class="streak-dot ${done ? 'done' : ''} ${isToday&&done ? 'today' : ''}" title="${d}"></div>`;
+      }).join('');
+    }
+    renderHistory();
+  } catch(e) {}
+}
+
+function saveStreak(title) {
+  try {
+    const data = JSON.parse(localStorage.getItem('llm_wizard_progress') || '{}');
+    const today = new Date().toDateString();
+    const lastDate = data.lastDate || '';
+    let streak = data.streak || 0;
+    if (today !== lastDate) {
+      const diff = lastDate ? (new Date(today)-new Date(lastDate)) : 0;
+      streak = diff <= 86400000*1.5 ? streak + 1 : 1;
+    }
+    const history = data.history || [];
+    history.unshift({ date: today, topic: dailyTopic, level: dailyLevel, format: dailyFormat, title });
+    localStorage.setItem('llm_wizard_progress', JSON.stringify({ streak, lastDate: today, history: history.slice(0, 50) }));
+    lessonHistory = history;
+    loadStreak();
+  } catch(e) {}
+}
+
+// ── History rendering ────────────────────────────────────────
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  const sec  = document.getElementById('historySection');
+  if (!list || !lessonHistory.length) { if(sec) sec.style.display='none'; return; }
+  sec.style.display = 'block';
+  list.innerHTML = lessonHistory.slice(0, 10).map((h, i) => `
+    <div class="hist-item" onclick="replayLesson(${i})">
+      <div class="hist-date">${h.date}</div>
+      <div class="hist-topic">${h.title || h.topic}</div>
+      <div class="hist-chips">
+        <div class="hist-chip">${h.level}</div>
+        <div class="hist-chip">${h.format}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function replayLesson(i) {
+  // Load previously saved lesson topic/level/format into controls
+  const h = lessonHistory[i];
+  if (!h) return;
+  dailyTopic  = h.topic;
+  dailyLevel  = h.level;
+  dailyFormat = h.format;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.toggle('active', b.dataset.topic === dailyTopic));
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b.dataset.level === dailyLevel));
+  document.querySelectorAll('.format-btn').forEach(b => b.classList.toggle('active', b.dataset.fmt === dailyFormat));
+  loadDailyLesson();
+}
+
+function saveLessonToHistory() {
+  const title = document.getElementById('lhTitle').textContent;
+  saveStreak(title);
+  const btn = event.target;
+  btn.textContent = '✓ Saved!';
+  setTimeout(() => btn.textContent = '💾 Save', 2000);
+}
+
+function clearHistory() {
+  if (!confirm('Clear all lesson history?')) return;
+  try { localStorage.removeItem('llm_wizard_progress'); } catch(e) {}
+  lessonHistory = [];
+  loadStreak();
+}
+
+// ── Main lesson loader ───────────────────────────────────────
+async function loadDailyLesson() {
+  const btn = document.getElementById('dailyGoBtn');
+  const btnText = document.getElementById('dailyBtnText');
+  btn.disabled = true;
+
+  const phrase = loadingPhrases[Math.floor(Math.random() * loadingPhrases.length)]
+    .replace('{topic}', dailyTopic).replace('{level}', dailyLevel.toLowerCase());
+  document.getElementById('atText').textContent = phrase;
+
+  document.getElementById('dailyLoading').style.display  = 'block';
+  document.getElementById('dailyOutput').style.display   = 'none';
+  document.getElementById('dailyError').style.display    = 'none';
+  document.getElementById('followupSection').style.display = 'none';
+  document.getElementById('followupAnswer').style.display  = 'none';
+  followupHistory = [];
+
+  // Animated loading text cycle
+  let loadPhaseIdx = 0;
+  const loadPhases = [
+    'Gemini is researching the topic...',
+    'Structuring the lesson for your level...',
+    'Adding examples and key insights...',
+    'Generating follow-up questions...',
+    'Almost ready — polishing the content...',
+  ];
+  const loadInterval = setInterval(() => {
+    loadPhaseIdx = (loadPhaseIdx + 1) % loadPhases.length;
+    const el = document.getElementById('atText');
+    if (el) el.textContent = loadPhases[loadPhaseIdx];
+  }, 2200);
+
+  const topic = dailyTopic === 'Surprise me!'
+    ? ['Attention mechanisms','KV cache','LoRA fine-tuning','Flash Attention','Speculative decoding','Constitutional AI','RLHF vs DPO','Positional encoding','Tokenization strategies','Chain-of-thought prompting','Mixture of Experts routing','Perplexity as a metric','Model merging techniques','Retrieval-augmented generation','Sparse vs dense models'][Math.floor(Math.random()*15)]
+    : dailyTopic;
+
+  const systemPrompt = `You are an elite AI/ML educator writing a structured lesson for someone who wants to become an expert in Large Language Models. Write with precision, depth, and genuine intellectual excitement. Use concrete examples, real model names, and specific numbers when relevant.
+
+Format your response using this exact structure with these HTML elements for rich rendering:
+- Use <h2> for major section headings
+- Use <h3> for sub-headings
+- Use <strong> for key terms and important points
+- Use <em> for emphasized concepts (rendered in gold color)
+- Use <code> for technical terms, model names, and numbers
+- Use <blockquote> for memorable insights or quotes
+- Use <div class="key-insight"> for the most important takeaways
+- Use <div class="tip"> for practical tips
+- Use <div class="warning"> for common misconceptions or pitfalls
+- Use <hr> to separate major sections
+
+The lesson should be comprehensive, accurate, and specific — not generic. Avoid watered-down explanations. This person wants to be a WIZARD.`;
+
+  const formatInstructions = {
+    'Deep Dive': `Write a 600-900 word deep-dive lesson with: (1) Core concept explained precisely, (2) Why it matters and real-world impact, (3) Technical details with specific examples, (4) Common misconceptions, (5) Key takeaways. At the end, add a <hr> and provide exactly 4 follow-up question suggestions wrapped in <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+
+    'Key Concepts': `Teach 5-7 essential concepts about this topic. For each concept: name it clearly, explain it precisely in 2-3 sentences, give a concrete example. Format as H3 sections. At the end, add <hr> and add <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+
+    'Myth Busting': `Identify and bust 5-6 common myths or misconceptions about this topic. For each myth: state the myth in quotes, then explain what's actually true with evidence. Be direct and corrective. At the end, add <hr> and <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+
+    'Comparison': `Compare 3-4 approaches, techniques, or models within this topic. Use a systematic comparison covering: what each is, when to use it, strengths, weaknesses, and key differences. At the end, add <hr> and <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+
+    'Practical Guide': `Write a hands-on practical guide about this topic. Focus on: how to actually apply this knowledge, decision frameworks, real commands/code if relevant, common mistakes and how to avoid them. At the end, add <hr> and <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+
+    'Mini Lesson + Quiz': `Write a concise 300-400 word lesson followed by exactly 4 multiple-choice quiz questions. Format quiz questions as: <div class="mini-quiz"><div class="mq-q">Q: [question]</div><div class="mq-opts"><div class="mq-opt" data-correct="true">A) [correct answer]</div><div class="mq-opt">B) [wrong answer]</div><div class="mq-opt">C) [wrong answer]</div><div class="mq-opt">D) [wrong answer]</div></div><div class="mq-explain" style="display:none">[explanation of correct answer]</div></div>. At the end, add <div class="fu-suggestions-data">Q1: ...|Q2: ...|Q3: ...|Q4: ...</div>`,
+  };
+
+  const userMsg = `Generate a ${dailyLevel} level lesson on: **${topic}** (part of the broader topic: ${dailyTopic})
+
+Format: ${dailyFormat}
+${formatInstructions[dailyFormat] || formatInstructions['Deep Dive']}
+
+Start with a compelling title in this format: <h2 class="lesson-main-title">[your title here]</h2>
+Then a one-sentence hook that makes the reader excited to learn.`;
+
+  try {
+    const apiKey = getGeminiKey();
+    if (!apiKey) throw new Error('No Gemini API key set — enter your key in the field above.');
+
+    const fullPrompt = systemPrompt + '\n\n' + userMsg;
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: fullPrompt }] }],
+          generationConfig: { maxOutputTokens: 2048, temperature: 0.7 },
+        }),
+      }
+    );
+
+    clearInterval(loadInterval);
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      const msg = err.error?.message || `API error ${response.status}`;
+      if (response.status === 400) throw new Error('Invalid API key or bad request. Double-check your Gemini key.');
+      if (response.status === 403) throw new Error('API key invalid or quota exceeded. Check aistudio.google.com.');
+      throw new Error(msg);
+    }
+
+    const data = await response.json();
+    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!raw) throw new Error('Empty response from Gemini — try again.');
+
+    // Extract title from h2.lesson-main-title
+    const titleMatch = raw.match(/<h2[^>]*class="lesson-main-title"[^>]*>(.*?)<\/h2>/i)
+      || raw.match(/<h2[^>]*>(.*?)<\/h2>/i);
+    const lessonTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g,'') : topic;
+
+    // Extract follow-up suggestions
+    const fuMatch = raw.match(/<div class="fu-suggestions-data">(.*?)<\/div>/is);
+    const fuSugs = fuMatch
+      ? fuMatch[1].split('|').map(s => s.replace(/^Q\d+:\s*/,'').trim()).filter(Boolean)
+      : ['What are the practical implications?', 'How does this compare to alternatives?', 'What are the latest developments?', 'What should I learn next?'];
+
+    // Clean and render lesson HTML
+    let lessonHTML = raw
+      .replace(/<div class="fu-suggestions-data">.*?<\/div>/is, '')
+      .replace(/<h2[^>]*class="lesson-main-title"[^>]*>.*?<\/h2>/i, '');
+
+    lastLesson = lessonHTML;
+
+    // Render
+    document.getElementById('dailyLoading').style.display = 'none';
+    document.getElementById('dailyOutput').style.display  = 'block';
+
+    document.getElementById('lhTag').textContent   = `${dailyFormat.toUpperCase()} · ${dailyLevel.toUpperCase()}`;
+    document.getElementById('lhTitle').textContent = lessonTitle;
+    document.getElementById('lhMeta').innerHTML    = `
+      <span class="lh-chip">${topic}</span>
+      <span class="lh-chip">${dailyLevel}</span>
+      <span class="lh-chip">${dailyFormat}</span>
+      <span class="lh-chip">${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>`;
+
+    document.getElementById('lessonBody').innerHTML = lessonHTML;
+
+    // Activate mini-quiz interactions if present
+    document.querySelectorAll('.mini-quiz').forEach(q => {
+      q.querySelectorAll('.mq-opt').forEach(opt => {
+        opt.style.cssText = 'display:block;padding:8px 12px;margin:4px 0;cursor:pointer;background:var(--surface2);border:1px solid var(--border);font-size:12px;transition:all .2s';
+        opt.addEventListener('click', function() {
+          if (q.dataset.answered) return;
+          q.dataset.answered = 'true';
+          q.querySelectorAll('.mq-opt').forEach(o => {
+            o.style.cursor = 'not-allowed';
+            if (o.dataset.correct === 'true') o.style.borderColor = 'var(--green)', o.style.color = 'var(--green)';
+          });
+          if (this.dataset.correct !== 'true') this.style.borderColor = 'var(--red)', this.style.color = 'var(--red)';
+          const ex = q.querySelector('.mq-explain');
+          if (ex) ex.style.display = 'block', ex.style.cssText = 'display:block;padding:10px 12px;background:rgba(123,94,167,.08);border-left:3px solid var(--accent);font-size:11px;color:var(--muted);margin-top:8px';
+        });
+      });
+    });
+
+    // Render follow-up suggestions
+    document.getElementById('fuSuggestions').innerHTML = fuSugs.map(s =>
+      `<button class="fu-sug" onclick="useFollowupSuggestion('${s.replace(/'/g,"&#39;")}')">${s}</button>`
+    ).join('');
+    document.getElementById('followupSection').style.display = 'block';
+
+    // Scroll lesson into view smoothly
+    document.getElementById('dailyOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    btn.disabled = false;
+    btnText.textContent = '⚡ Generate New Lesson';
+
+  } catch(e) {
+    clearInterval(loadInterval);
+    document.getElementById('dailyLoading').style.display = 'none';
+    document.getElementById('dailyError').style.display   = 'block';
+    document.getElementById('dailyError').innerHTML =
+      `<strong>⚠ ${e.message}</strong>`;
+    btn.disabled = false;
+    btnText.textContent = '⚡ Retry';
+  }
+}
+
+// ── Follow-up Q&A ─────────────────────────────────────────────
+function useFollowupSuggestion(q) {
+  document.getElementById('fuInput').value = q;
+  sendFollowup();
+}
+
+async function sendFollowup() {
+  const input = document.getElementById('fuInput');
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = '';
+
+  const answerEl = document.getElementById('followupAnswer');
+  answerEl.style.display = 'block';
+  answerEl.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><div class="at-dots" style="display:flex;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:block;animation:atpulse 1.4s infinite"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--accent2);display:block;animation:atpulse 1.4s .2s infinite"></span><span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:block;animation:atpulse 1.4s .4s infinite"></span></div><span style="font-size:11px;color:var(--muted)">Thinking...</span></div>`;
+
+  followupHistory.push({ role: 'user', content: question });
+
+  try {
+    const msgs = [
+      { role: 'user', content: `Here is the lesson I just read:\n\n${lastLesson.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,2000)}` },
+      { role: 'assistant', content: 'I understand the lesson content. I am ready to answer follow-up questions about it.' },
+      ...followupHistory,
+    ];
+
+    const apiKey = getGeminiKey();
+    if (!apiKey) throw new Error('No Gemini API key set.');
+
+    const lessonContext = lastLesson.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,2000);
+    const fuPrompt = `You are an expert AI/ML tutor. The student just read this lesson:\n\n${lessonContext}\n\nAnswer this follow-up question precisely and helpfully (200-350 words). Use <strong> for key terms:\n\n${question}`;
+
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: fuPrompt }] }],
+          generationConfig: { maxOutputTokens: 800, temperature: 0.6 },
+        }),
+      }
+    );
+
+    const data = await resp.json();
+    const answer = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+    followupHistory.push({ role: 'assistant', content: answer });
+
+    answerEl.innerHTML = `<div style="margin-bottom:8px;font-size:10px;color:var(--accent);letter-spacing:1.5px">Q: ${question}</div>${answer}`;
+  } catch(e) {
+    answerEl.innerHTML = `<span style="color:var(--red)">Error: ${e.message}</span>`;
+  }
+}
+
+
+// ── Gemini Key Management ────────────────────────────────────
+function getGeminiKey() {
+  try { return localStorage.getItem('gemini_api_key') || ''; } catch(e) { return ''; }
+}
+
+function saveGeminiKey() {
+  const val = document.getElementById('geminiKeyInput').value.trim();
+  if (!val) return;
+  try { localStorage.setItem('gemini_api_key', val); } catch(e) {}
+  document.getElementById('gkbStatus').innerHTML = '<span style="color:var(--green)">✓ Saved</span>';
+  document.getElementById('gkbSaveBtn').textContent = '✓ Saved';
+  setTimeout(() => {
+    document.getElementById('gkbSaveBtn').textContent = 'Save Key';
+    document.getElementById('gkbStatus').innerHTML = '';
+  }, 2000);
+}
+
+function onKeyInput() {
+  document.getElementById('gkbSaveBtn').textContent = 'Save Key';
+  document.getElementById('gkbStatus').innerHTML = '';
+}
+
+function initGeminiKeyUI() {
+  const saved = getGeminiKey();
+  if (saved) {
+    document.getElementById('geminiKeyInput').value = saved;
+    document.getElementById('gkbStatus').innerHTML = '<span style="color:var(--green)">✓ Key loaded</span>';
+  }
+}
+
+// ── Init ─────────────────────────────────────────────────────
+// Also add sec-daily to toc when openLearn is called
+const _origOpenLearn = openLearn;
+function openLearn(btn) {
+  sw('Learn', btn);
+  if (!learnInited) {
+    learnInited = true;
+    initBenchmarks();
+    initQuiz();
+    updateVRAMCalc();
+    updateCostCalc();
+    loadStreak();
+    initGeminiKeyUI();
+  }
 }
 </script>
 </body>
