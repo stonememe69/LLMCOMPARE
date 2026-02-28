@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Comparator — HuggingFace Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--border:#2a2a40;
+    --accent:#7b5ea7;--accent2:#e8c547;--text:#e8e8f0;--muted:#6a6a8a;
+    --green:#4ecb71;--red:#e85555;--blue:#5599e8;--orange:#e8974a;--hf:#ffbc1e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;min-height:100vh;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(123,94,167,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(123,94,167,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px}
+
+  header{padding:32px 0 22px;border-bottom:1px solid var(--border)}
+  .h-in{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .logo{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;letter-spacing:-2px;line-height:1}
+  .logo em{color:var(--accent2);font-style:normal}
+  .hfb{display:inline-block;font-size:10px;letter-spacing:1.5px;background:rgba(255,188,30,.1);border:1px solid rgba(255,188,30,.3);color:var(--hf);padding:2px 8px;margin-left:10px;vertical-align:middle;font-family:inherit;transform:translateY(-4px)}
+  .tl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+  .h-act{display:flex;gap:10px;align-items:center}
+  .btn{background:var(--accent);color:#fff;border:none;padding:9px 18px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer;letter-spacing:1px;transition:all .2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+  .btn:hover{background:var(--accent2);color:var(--bg)}
+  .btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+  .btn.g{background:transparent;border:1px solid var(--border);color:var(--muted);clip-path:none}
+  .btn.g:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+
+  .sa{padding:22px 0 16px;border-bottom:1px solid var(--border)}
+  .sr{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .sg{display:flex;flex-direction:column;gap:5px;flex:1;min-width:230px}
+  .lbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .sw{position:relative}
+  .si{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:11px 44px 11px 14px;outline:none;width:100%;transition:border-color .2s}
+  .si:focus{border-color:var(--accent)}
+  .si::placeholder{color:var(--muted)}
+  .spn{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;display:none}
+  .spn.on{display:block}
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .cg2{display:flex;flex-direction:column;gap:5px}
+  select{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;padding:11px 12px;outline:none;cursor:pointer;min-width:145px}
+  select:focus{border-color:var(--accent)}
+
+  /* Progress bar for enrichment */
+  .enrich-bar{margin-top:10px;display:none}
+  .enrich-bar.on{display:block}
+  .eb-label{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:5px}
+  .eb-track{background:var(--surface2);border:1px solid var(--border);height:4px;width:100%;overflow:hidden}
+  .eb-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--hf));transition:width .3s ease;width:0}
+
+  .proxy-row{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pr-lbl{font-size:10px;color:var(--muted);letter-spacing:1px}
+  .pbtn{background:none;border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 10px;cursor:pointer;letter-spacing:.5px;transition:all .2s}
+  .pbtn:hover,.pbtn.a{border-color:var(--accent);color:var(--accent)}
+  .pbtn.a{background:rgba(123,94,167,.1)}
+
+  .s-meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:var(--muted);flex-wrap:wrap}
+  .ld{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
+  .ld.on{background:var(--green);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .sbar{display:flex;gap:20px;padding:10px 0;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted);letter-spacing:1px;flex-wrap:wrap}
+  .sbar strong{color:var(--text);font-size:12px}
+
+  .tabs{display:flex;padding:18px 0 0;border-bottom:1px solid var(--border)}
+  .tab{background:none;border:none;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 18px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .view{display:none;padding:22px 0 110px}
+  .view.active{display:block}
+
+  .state{text-align:center;padding:60px 20px}
+  .state .ico{font-size:40px;display:block;margin-bottom:12px}
+  .state .msg{font-size:12px;color:var(--muted)}
+  .state .sub{font-size:10px;color:var(--muted);opacity:.6;margin-top:5px}
+
+  .err{border:1px solid rgba(232,85,85,.3);background:rgba(232,85,85,.06);padding:16px 18px;margin:16px 0;color:var(--red);font-size:12px}
+  .err strong{display:block;margin-bottom:5px;font-size:13px}
+  .err .hint{color:var(--muted);font-size:11px;margin-top:6px;line-height:1.7}
+
+  /* Table */
+  .tw{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  thead tr{background:var(--surface2)}
+  th{padding:11px 13px;font-family:'Syne',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;white-space:nowrap;border-bottom:1px solid var(--border);user-select:none}
+  th.st{cursor:pointer;transition:color .15s}
+  th.st:hover,th.sorted{color:var(--accent2)}
+  tbody tr{border-bottom:1px solid var(--border);transition:background .12s;cursor:pointer}
+  tbody tr:hover{background:var(--surface2)}
+  tbody tr.sel{background:rgba(123,94,167,.09)}
+  td{padding:11px 13px;vertical-align:middle}
+  .mn{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+  .mo{font-size:10px;color:var(--muted);margin-top:1px}
+  .hp{display:inline-block;font-size:9px;padding:1px 6px;margin-top:3px;border:1px solid rgba(255,188,30,.3);color:var(--hf)}
+  .gp{display:inline-block;font-size:9px;padding:1px 6px;margin-top:3px;margin-left:3px;border:1px solid rgba(232,85,85,.35);color:var(--red)}
+  .ppc{display:inline-block;font-size:9px;padding:2px 7px;border:1px solid rgba(123,94,167,.3);color:var(--accent)}
+  .ctxc{display:inline-block;font-size:10px;padding:2px 8px;background:rgba(85,153,232,.1);border:1px solid rgba(85,153,232,.2);color:var(--blue)}
+  .pc{display:inline-block;font-size:10px;padding:2px 8px;background:rgba(78,203,113,.08);border:1px solid rgba(78,203,113,.2);color:var(--green)}
+  .tc{display:inline-block;font-size:9px;padding:1px 6px;margin:1px;background:rgba(123,94,167,.08);border:1px solid rgba(123,94,167,.18);color:var(--muted)}
+  .loading-cell{color:var(--muted);font-size:10px;opacity:.6}
+
+  /* Cards */
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px}
+  .mcard{background:var(--surface);border:1px solid var(--border);padding:18px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden}
+  .mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--hf));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .mcard:hover{border-color:var(--accent);box-shadow:0 0 18px rgba(123,94,167,.1)}
+  .mcard:hover::before{transform:scaleX(1)}
+  .mcard.sel{border-color:var(--accent);background:rgba(123,94,167,.07)}
+  .ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:8px}
+  .cmet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .ci{display:flex;flex-direction:column;gap:3px}
+  .cl{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+  .cv{font-size:13px;font-weight:500}
+  .ctags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+  .hfl{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--hf);text-decoration:none;border-bottom:1px solid rgba(255,188,30,.2);padding-bottom:1px}
+  .hfl:hover{border-bottom-color:var(--hf)}
+
+  /* Compare bar */
+  .cbar{position:fixed;bottom:0;left:0;right:0;background:rgba(18,18,26,.97);border-top:1px solid var(--accent);backdrop-filter:blur(10px);padding:13px 24px;display:flex;align-items:center;gap:12px;z-index:100;transform:translateY(100%);transition:transform .3s ease;flex-wrap:wrap}
+  .cbar.on{transform:translateY(0)}
+  .cbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+  .scps{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .scp{background:rgba(123,94,167,.15);border:1px solid var(--accent);padding:3px 10px;font-size:10px;display:flex;align-items:center;gap:6px}
+  .scp button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0;line-height:1}
+  .scp button:hover{color:var(--red)}
+
+  /* Compare view */
+  .cvw{overflow-x:auto;border:1px solid var(--border);margin-top:20px}
+  .cvt{width:100%;border-collapse:collapse}
+  .cvt th,.cvt td{padding:12px 15px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);font-size:11px}
+  .cvt th:last-child,.cvt td:last-child{border-right:none}
+  .cvt tr:last-child td{border-bottom:none}
+  .cvt thead th{background:var(--surface2);font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-align:left}
+  .rl{background:var(--surface2);color:var(--muted);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;min-width:130px;white-space:nowrap}
+  .win{background:rgba(78,203,113,.06);color:var(--green);font-weight:600}
+
+  @keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .fu{animation:fu .28s ease forwards;opacity:0}
+
+  /* ── LEARN TAB ── */
+  .learn-wrap{max-width:900px;margin:0 auto;padding-bottom:80px}
+
+  .learn-hero{padding:48px 0 40px;border-bottom:1px solid var(--border);margin-bottom:56px}
+  .learn-hero-label{font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+  .learn-hero-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+  .learn-hero-sub{font-size:13px;color:var(--muted);line-height:1.8;max-width:620px;margin-bottom:24px}
+  .learn-toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .toc-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-right:4px}
+  .toc-link{font-size:11px;color:var(--muted);text-decoration:none;padding:4px 10px;border:1px solid var(--border);transition:all .2s;letter-spacing:.5px}
+  .toc-link:hover{border-color:var(--accent);color:var(--accent)}
+
+  .learn-section{margin-bottom:72px;scroll-margin-top:20px}
+  .sec-tag{font-size:10px;letter-spacing:3px;color:var(--accent2);text-transform:uppercase;margin-bottom:10px}
+  .sec-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+  .sec-intro{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:28px;max-width:680px}
+
+  /* Concept cards */
+  .concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px}
+  .concept-card{background:var(--surface);border:1px solid var(--border);padding:18px;transition:border-color .2s}
+  .concept-card:hover{border-color:var(--accent)}
+  .concept-card.accent-blue{border-left:2px solid var(--blue)}
+  .concept-card.accent-orange{border-left:2px solid var(--orange)}
+  .cc-icon{font-size:22px;margin-bottom:10px}
+  .cc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px}
+  .cc-body{font-size:11px;color:var(--muted);line-height:1.7}
+
+  /* Parameter scale */
+  .param-scale{background:var(--surface);border:1px solid var(--border);padding:22px;margin-top:8px}
+  .scale-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .scale-items{display:flex;flex-direction:column;gap:10px}
+  .scale-item{display:grid;grid-template-columns:120px 1fr 260px;gap:12px;align-items:center}
+  .si-bar{height:6px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+  .si-label{font-size:11px;font-weight:600;color:var(--text)}
+  .si-desc{font-size:11px;color:var(--muted)}
+
+  /* Context timeline */
+  .ctx-timeline{background:var(--surface);border:1px solid var(--border);padding:22px;margin-top:8px}
+  .ct-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:18px}
+  .ct-items{display:flex;flex-direction:column;gap:12px}
+  .ct-item{display:grid;grid-template-columns:50px 1fr 100px 140px;gap:12px;align-items:center}
+  .ct-year{font-size:11px;color:var(--muted)}
+  .ct-bar{background:var(--surface2);border:1px solid var(--border);height:6px}
+  .ct-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent))}
+  .ct-val{font-size:11px;font-weight:600;color:var(--text)}
+  .ct-note{font-size:10px;color:var(--muted)}
+
+  /* Benchmark grid */
+  .bench-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+  .bench-card{background:var(--surface);border:1px solid var(--border);padding:18px;transition:border-color .2s}
+  .bench-card:hover{border-color:var(--accent)}
+  .bc-head{margin-bottom:8px}
+  .bc-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent2)}
+  .bc-category{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .bc-score-example{font-size:10px;margin-bottom:10px;padding:6px 8px;background:var(--surface2);border:1px solid var(--border)}
+  .bce-good{color:var(--green)}
+  .bce-mid{color:var(--accent2)}
+  .bce-low{color:var(--red)}
+  .bc-desc{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+  .bc-use{font-size:10px;color:var(--green);letter-spacing:.3px}
+
+  .warn-box{display:flex;gap:16px;background:rgba(232,85,85,.06);border:1px solid rgba(232,85,85,.25);padding:18px;margin-top:8px}
+  .wb-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+  .wb-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px}
+  .wb-body{font-size:11px;color:var(--muted);line-height:1.7}
+
+  /* Cost table */
+  .cost-table-wrap{margin-top:16px}
+  .ct2-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .cost-table{width:100%;border-collapse:collapse;font-size:11px}
+  .cost-table th,.cost-table td{padding:10px 14px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);text-align:left}
+  .cost-table th:last-child,.cost-table td:last-child{border-right:none}
+  .cost-table thead th{background:var(--surface2);font-family:'Syne',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .cost-table tbody tr:hover{background:var(--surface2)}
+  .tier{display:inline-block;padding:2px 8px;font-size:10px;letter-spacing:.5px;border:1px solid}
+  .tier.ultra{border-color:rgba(232,85,85,.4);color:var(--red)}
+  .tier.premium{border-color:rgba(232,151,74,.4);color:var(--orange)}
+  .tier.mid2{border-color:rgba(232,197,71,.4);color:var(--accent2)}
+  .tier.budget{border-color:rgba(78,203,113,.4);color:var(--green)}
+  .tier.free{border-color:rgba(85,153,232,.4);color:var(--blue)}
+
+  /* Open vs closed */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+  .vs-col{background:var(--surface);border:1px solid var(--border);padding:20px}
+  .vs-col.open{border-top:2px solid var(--green)}
+  .vs-col.closed{border-top:2px solid var(--muted)}
+  .vs-header{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px}
+  .vs-items{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .vs-item{font-size:11px;padding:4px 0;line-height:1.5}
+  .vs-item.pro{color:var(--text)}
+  .vs-item.con{color:var(--muted)}
+  .vs-examples{font-size:10px;color:var(--accent);border-top:1px solid var(--border);padding-top:10px;margin-top:4px;letter-spacing:.5px}
+
+  .license-box{background:var(--surface);border:1px solid var(--border);padding:20px}
+  .lb-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .lic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .lic-item{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);line-height:1.6}
+  .lic-tag{display:inline-block;padding:2px 8px;font-size:10px;letter-spacing:.5px;border:1px solid;width:fit-content;margin-bottom:2px}
+  .lic-tag.apache{border-color:rgba(78,203,113,.4);color:var(--green)}
+  .lic-tag.mit{border-color:rgba(85,153,232,.4);color:var(--blue)}
+  .lic-tag.llama{border-color:rgba(255,188,30,.4);color:var(--hf)}
+  .lic-tag.cc{border-color:rgba(232,197,71,.4);color:var(--accent2)}
+  .lic-tag.ncsa{border-color:rgba(232,85,85,.4);color:var(--red)}
+  .lic-tag.custom{border-color:rgba(123,94,167,.4);color:var(--accent)}
+
+  /* Quantization */
+  .quant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+  .quant-card{background:var(--surface);border:1px solid var(--border);padding:16px;transition:all .2s}
+  .quant-card.highlight{border-color:rgba(78,203,113,.3);background:rgba(78,203,113,.04)}
+  .quant-card:hover{border-color:var(--accent)}
+  .qc-bits{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--accent2);margin-bottom:3px}
+  .qc-name{font-size:12px;font-weight:600;margin-bottom:4px}
+  .qc-size{font-size:10px;color:var(--muted);margin-bottom:10px;letter-spacing:.5px}
+  .qc-bar{background:var(--surface2);border:1px solid var(--border);height:4px;margin-bottom:10px}
+  .qcb-fill{height:100%}
+  .qc-desc{font-size:10px;color:var(--muted);line-height:1.6}
+
+  .info-box{background:var(--surface);border:1px solid var(--border);padding:20px}
+  .ib-title{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .ib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .ib-item{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);line-height:1.6}
+  .ib-tag{display:inline-block;padding:2px 8px;font-size:10px;letter-spacing:.5px;border:1px solid;width:fit-content;margin-bottom:2px}
+  .ib-tag.gguf{border-color:rgba(255,188,30,.4);color:var(--hf)}
+  .ib-tag.safetensors{border-color:rgba(78,203,113,.4);color:var(--green)}
+  .ib-tag.pytorch{border-color:rgba(232,151,74,.4);color:var(--orange)}
+  .ib-tag.awq{border-color:rgba(123,94,167,.4);color:var(--accent)}
+
+  /* Steps / Playbook */
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:70px 1fr;gap:0;border-left:1px solid var(--border);padding-left:24px;padding-bottom:36px;position:relative}
+  .step::before{content:'';position:absolute;left:-5px;top:0;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .step:last-child{padding-bottom:0;border-left-color:transparent}
+  .step-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--border);padding-top:2px}
+  .step-content{padding-top:2px}
+  .step-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px}
+  .step-body{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+  .step-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .stag{font-size:10px;padding:2px 8px;background:rgba(123,94,167,.1);border:1px solid rgba(123,94,167,.2);color:var(--muted)}
+  .constraint-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:4px}
+  .cg-i{background:var(--surface);border:1px solid var(--border);padding:12px}
+  .cgi-l{font-size:11px;font-weight:600;margin-bottom:4px}
+  .cgi-v{font-size:10px;color:var(--muted);line-height:1.6}
+  .search-tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:4px}
+  .st-item{background:var(--surface);border:1px solid var(--border);padding:10px 12px}
+  .sti-q{font-size:11px;color:var(--hf);font-weight:600;margin-bottom:3px}
+  .sti-d{font-size:10px;color:var(--muted)}
+
+  /* Red flags */
+  .flags-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .flag-card{background:var(--surface);border:1px solid var(--border);padding:18px;transition:border-color .2s}
+  .flag-card:hover{border-color:var(--red)}
+  .fc-icon{font-size:20px;margin-bottom:10px}
+  .fc-icon.red{filter:hue-rotate(0deg)}
+  .fc-icon.yellow{filter:hue-rotate(30deg)}
+  .fc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px}
+  .fc-body{font-size:11px;color:var(--muted);line-height:1.7}
+
+  /* Cheat sheet */
+  .cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .cheat-card{background:var(--surface);border:1px solid var(--border);padding:20px}
+  .cheat-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .cheat-rows{display:flex;flex-direction:column;gap:0}
+  .cr{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:8px 0;border-bottom:1px solid rgba(42,42,64,.5);font-size:11px}
+  .cr:last-child{border-bottom:none}
+  .cr-task{color:var(--text);font-weight:500}
+  .cr-rec{color:var(--muted);line-height:1.5}
+
+  @media(max-width:640px){
+    .learn-hero-title{font-size:24px}
+    .vs-grid{grid-template-columns:1fr}
+    .scale-item{grid-template-columns:80px 1fr}
+    .si-desc{display:none}
+    .ct-item{grid-template-columns:50px 1fr 80px}
+    .ct-note{display:none}
+    .step{grid-template-columns:50px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="h-in">
+      <div>
+        <div class="logo">LLM<em>COMPARE</em><span class="hfb">🤗 HF LIVE</span></div>
+        <div class="tl">// real-time model search · parameters &amp; context enriched</div>
+      </div>
+      <div class="h-act">
+        <button class="btn g" onclick="clearAll()">Clear All</button>
+        <button class="btn" id="cmpBtn" onclick="goCompare()" disabled>Compare (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sa">
+    <div class="sr">
+      <div class="sg">
+        <div class="lbl">🔍 Search HuggingFace Models</div>
+        <div class="sw">
+          <input type="text" class="si" id="sInput"
+            placeholder="llama, mistral, deepseek, phi, qwen, falcon, gemma..."
+            oninput="onType()" autocomplete="off">
+          <div class="spn" id="spn"></div>
+        </div>
+      </div>
+      <div class="cg2">
+        <div class="lbl">Pipeline</div>
+        <select id="sPipe" onchange="doSearch()">
+          <option value="text-generation">Text Generation</option>
+          <option value="text2text-generation">Text2Text</option>
+          <option value="">Any</option>
+        </select>
+      </div>
+      <div class="cg2">
+        <div class="lbl">Sort by</div>
+        <select id="sSort" onchange="doSearch()">
+          <option value="downloads">Most Downloaded</option>
+          <option value="likes">Most Liked</option>
+          <option value="lastModified">Recently Updated</option>
+          <option value="trending">Trending</option>
+        </select>
+      </div>
+      <div class="cg2">
+        <div class="lbl">Results</div>
+        <select id="sLim" onchange="doSearch()">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Enrichment progress -->
+    <div class="enrich-bar" id="enrichBar">
+      <div class="eb-label" id="enrichLabel">Fetching parameters &amp; context windows...</div>
+      <div class="eb-track"><div class="eb-fill" id="enrichFill"></div></div>
+    </div>
+
+    <div class="proxy-row">
+      <span class="pr-lbl">PROXY:</span>
+      <button class="pbtn a" id="px0" onclick="setPx(0)">corsproxy.io</button>
+      <button class="pbtn" id="px1" onclick="setPx(1)">allorigins</button>
+      <button class="pbtn" id="px2" onclick="setPx(2)">direct</button>
+      <span style="color:var(--muted);font-size:10px">— if one fails, try another</span>
+    </div>
+
+    <div class="s-meta">
+      <div class="ld" id="ld"></div>
+      <span id="sMeta">Type a model name to search HuggingFace in real-time</span>
+    </div>
+  </div>
+
+  <div class="sbar" id="sbar" style="display:none">
+    <div>RESULTS <strong id="sN">0</strong></div>
+    <div>ENRICHED <strong id="sE">0</strong>/<span id="sET">0</span></div>
+    <div>QUERY <strong id="sQ">—</strong></div>
+    <div>SELECTED <strong id="sSel">0</strong>/4</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tT" onclick="sw('Table',this)">TABLE</button>
+    <button class="tab" id="tC" onclick="sw('Cards',this)">CARDS</button>
+    <button class="tab" id="tCp" onclick="sw('Compare',this)" style="display:none">COMPARE</button>
+    <button class="tab" id="tL" onclick="sw('Learn',this)">📚 LEARN</button>
+  </div>
+
+  <div class="view active" id="vTable">
+    <div id="tMsg"><div class="state"><span class="ico">🤗</span><div class="msg">Search any model above</div><div class="sub">Parameters &amp; context fetched automatically</div></div></div>
+    <div class="tw" id="tWrap" style="display:none">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px"></th>
+            <th>Model</th>
+            <th class="st sorted" onclick="srt('downloads')">Downloads ↓</th>
+            <th class="st" onclick="srt('likes')">Likes ↕</th>
+            <th class="st" onclick="srt('params_num')">Parameters ↕</th>
+            <th class="st" onclick="srt('ctx')">Context ↕</th>
+            <th>License</th>
+            <th>Pipeline</th>
+            <th>Library</th>
+            <th>Updated</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="view" id="vCards">
+    <div id="cMsg"><div class="state"><span class="ico">🤗</span><div class="msg">Search any model above</div><div class="sub">Parameters &amp; context fetched automatically</div></div></div>
+    <div class="cgrid" id="cgrid" style="display:none"></div>
+  </div>
+
+  <div class="view" id="vCompare">
+    <div id="cpContent"><div class="state"><span class="ico">⚖</span><div class="msg">Select 2–4 models to compare</div><div class="sub">Check rows/cards then click Compare</div></div></div>
+  </div>
+
+  <!-- LEARN VIEW -->
+  <div class="view" id="vLearn">
+    <div class="learn-wrap">
+
+      <!-- Hero -->
+      <div class="learn-hero">
+        <div class="learn-hero-label">FIELD GUIDE</div>
+        <h1 class="learn-hero-title">How to Find & Evaluate LLMs Like a Pro</h1>
+        <p class="learn-hero-sub">Everything you need to go from confused to confident — benchmarks, specs, tradeoffs, and a step-by-step model selection playbook.</p>
+        <div class="learn-toc">
+          <span class="toc-label">JUMP TO:</span>
+          <a class="toc-link" href="#sec-params">Parameters</a>
+          <a class="toc-link" href="#sec-context">Context</a>
+          <a class="toc-link" href="#sec-benchmarks">Benchmarks</a>
+          <a class="toc-link" href="#sec-cost">Cost</a>
+          <a class="toc-link" href="#sec-access">Open vs Closed</a>
+          <a class="toc-link" href="#sec-quant">Quantization</a>
+          <a class="toc-link" href="#sec-playbook">Playbook</a>
+          <a class="toc-link" href="#sec-redflags">Red Flags</a>
+          <a class="toc-link" href="#sec-cheatsheet">Cheat Sheet</a>
+        </div>
+      </div>
+
+      <!-- Section 1: Parameters -->
+      <div class="learn-section" id="sec-params">
+        <div class="sec-tag">01 / ARCHITECTURE</div>
+        <h2 class="sec-title">Parameters: The Size of a Model's Brain</h2>
+        <p class="sec-intro">Parameters are the adjustable numbers inside a neural network that store learned knowledge. More parameters generally means more capacity — but with big tradeoffs.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="cc-icon">🧠</div>
+            <div class="cc-title">What are parameters?</div>
+            <div class="cc-body">Numbers (weights & biases) in the neural network adjusted during training. A 7B model has 7 billion of them. They encode everything the model "knows" — grammar, facts, reasoning patterns, coding syntax.</div>
+          </div>
+          <div class="concept-card">
+            <div class="cc-icon">⚡</div>
+            <div class="cc-title">Active vs Total (MoE)</div>
+            <div class="cc-body">Mixture-of-Experts (MoE) models like DeepSeek V3 (671B total, 37B active) only use a fraction of parameters per token. You get large-model quality at small-model speed. Look for both numbers!</div>
+          </div>
+          <div class="concept-card">
+            <div class="cc-icon">📦</div>
+            <div class="cc-title">Size → VRAM requirement</div>
+            <div class="cc-body">Running locally? Each billion parameters ≈ 2GB VRAM (fp16). A 7B model needs ~14GB. A 70B model needs ~140GB. Quantized models (4-bit) cut this by ~4×, so 7B fits in 4GB.</div>
+          </div>
+          <div class="concept-card">
+            <div class="cc-icon">📊</div>
+            <div class="cc-title">Bigger ≠ always better</div>
+            <div class="cc-body">A well-trained 7B (Mistral, Qwen2.5) often beats poorly-trained 70B models. Training data quality, RLHF alignment, and architecture innovations matter more than raw size.</div>
+          </div>
+        </div>
+
+        <div class="param-scale">
+          <div class="scale-title">PARAMETER SIZE SCALE</div>
+          <div class="scale-items">
+            <div class="scale-item"><div class="si-bar" style="width:8%"></div><div class="si-label">&lt;1B</div><div class="si-desc">Edge devices, mobile apps. Very limited reasoning.</div></div>
+            <div class="scale-item"><div class="si-bar" style="width:20%"></div><div class="si-label">1B–7B</div><div class="si-desc">Consumer GPU range. Good for focused tasks (summarize, classify, extract).</div></div>
+            <div class="scale-item"><div class="si-bar" style="width:40%"></div><div class="si-label">7B–13B</div><div class="si-desc">Sweet spot for local use. Strong reasoning, good code generation.</div></div>
+            <div class="scale-item"><div class="si-bar" style="width:65%"></div><div class="si-label">13B–70B</div><div class="si-desc">Near-frontier quality. Needs high-end GPU or API access.</div></div>
+            <div class="scale-item"><div class="si-bar" style="width:85%"></div><div class="si-label">70B–400B</div><div class="si-desc">Frontier open-source. Exceptional at complex reasoning, multi-step tasks.</div></div>
+            <div class="scale-item"><div class="si-bar" style="width:100%"></div><div class="si-label">&gt;400B</div><div class="si-desc">Closed frontier (GPT-4, Claude). Best at everything, API-only typically.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Context -->
+      <div class="learn-section" id="sec-context">
+        <div class="sec-tag">02 / MEMORY</div>
+        <h2 class="sec-title">Context Window: The Model's Working Memory</h2>
+        <p class="sec-intro">The context window is how many tokens the model can "see" at once — both your input AND its output combined. Think of it as short-term memory.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card accent-blue">
+            <div class="cc-icon">📏</div>
+            <div class="cc-title">What's a token?</div>
+            <div class="cc-body">Roughly ¾ of a word. "ChatGPT is amazing" ≈ 5 tokens. 1,000 tokens ≈ 750 words ≈ 3 pages. A 128K context window holds about 96,000 words — nearly a full novel.</div>
+          </div>
+          <div class="concept-card accent-blue">
+            <div class="cc-icon">🔭</div>
+            <div class="cc-title">Why context matters</div>
+            <div class="cc-body">Long context = analyze full codebases, legal contracts, research papers, entire chat histories. Models forget information outside their window entirely — it's like amnesia beyond that point.</div>
+          </div>
+          <div class="concept-card accent-blue">
+            <div class="cc-icon">⚠️</div>
+            <div class="cc-title">The "Lost in the Middle" problem</div>
+            <div class="cc-body">Models tend to remember the beginning and end of contexts well, but forget the middle. A 128K context window doesn't mean equal performance throughout — test retrieval from the middle on your use case.</div>
+          </div>
+          <div class="concept-card accent-blue">
+            <div class="cc-icon">💸</div>
+            <div class="cc-title">Context costs money</div>
+            <div class="cc-body">API providers charge per token of context. Sending a 100K-token codebase every message gets expensive fast. Don't choose maximum context unless you'll actually use it.</div>
+          </div>
+        </div>
+
+        <div class="ctx-timeline">
+          <div class="ct-title">CONTEXT WINDOW EVOLUTION</div>
+          <div class="ct-items">
+            <div class="ct-item"><div class="ct-year">2020</div><div class="ct-bar"><div class="ct-fill" style="width:2%"></div></div><div class="ct-val">2K tokens</div><div class="ct-note">GPT-3</div></div>
+            <div class="ct-item"><div class="ct-year">2022</div><div class="ct-bar"><div class="ct-fill" style="width:4%"></div></div><div class="ct-val">4K tokens</div><div class="ct-note">ChatGPT</div></div>
+            <div class="ct-item"><div class="ct-year">2023</div><div class="ct-bar"><div class="ct-fill" style="width:16%"></div></div><div class="ct-val">16K–32K</div><div class="ct-note">GPT-4, Claude 2</div></div>
+            <div class="ct-item"><div class="ct-year">2024</div><div class="ct-bar"><div class="ct-fill" style="width:65%"></div></div><div class="ct-val">128K–200K</div><div class="ct-note">Claude 3, GPT-4o</div></div>
+            <div class="ct-item"><div class="ct-year">2025</div><div class="ct-bar"><div class="ct-fill" style="width:100%"></div></div><div class="ct-val">1M–10M</div><div class="ct-note">Gemini 1.5, Llama 4</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Benchmarks -->
+      <div class="learn-section" id="sec-benchmarks">
+        <div class="sec-tag">03 / EVALUATION</div>
+        <h2 class="sec-title">Benchmarks: What the Numbers Actually Mean</h2>
+        <p class="sec-intro">Benchmarks are standardized tests for AI. Each measures a different capability. Know what each tests so you don't get fooled by cherry-picked scores.</p>
+
+        <div class="bench-grid">
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">MMLU</div>
+              <div class="bc-category">General Knowledge</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">90%+</span> Excellent · <span class="bce-mid">80–90%</span> Strong · <span class="bce-low">&lt;80%</span> Limited</div>
+            <div class="bc-desc">57 subjects including law, medicine, history, math, physics. Tests breadth of world knowledge and reasoning. The "SAT of AI" — a solid general-intelligence proxy.</div>
+            <div class="bc-use">✅ Use for: General assistants, Q&A bots, knowledge retrieval</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">HumanEval</div>
+              <div class="bc-category">Code Generation</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">90%+</span> Excellent · <span class="bce-mid">75–90%</span> Strong · <span class="bce-low">&lt;75%</span> Limited</div>
+            <div class="bc-desc">Python function completion — write code from a docstring. Tests practical coding ability, not just syntax knowledge. Created by OpenAI, widely used.</div>
+            <div class="bc-use">✅ Use for: Code assistants, developer tools, debugging</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">GSM8K</div>
+              <div class="bc-category">Math Reasoning</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">95%+</span> Excellent · <span class="bce-mid">85–95%</span> Strong · <span class="bce-low">&lt;85%</span> Limited</div>
+            <div class="bc-desc">8,500 grade-school math word problems requiring multi-step reasoning. Tests the ability to decompose problems, not just recall formulas. Chain-of-thought critical.</div>
+            <div class="bc-use">✅ Use for: Financial analysis, tutoring, any multi-step problem solving</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">GPQA</div>
+              <div class="bc-category">Expert Reasoning</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">60%+</span> Excellent · <span class="bce-mid">45–60%</span> Strong · <span class="bce-low">&lt;45%</span> Limited</div>
+            <div class="bc-desc">Graduate-level questions in biology, chemistry, physics — written by domain experts. Specifically designed so non-experts (including Google) can't pass. Tests true deep reasoning.</div>
+            <div class="bc-use">✅ Use for: Scientific research, medical, highly technical domains</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">TruthfulQA</div>
+              <div class="bc-category">Honesty / Hallucination</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">70%+</span> Excellent · <span class="bce-mid">55–70%</span> Average · <span class="bce-low">&lt;55%</span> Risky</div>
+            <div class="bc-desc">Questions designed to elicit false answers (myths, misconceptions). Measures whether the model gives truthful responses vs. what "sounds right." Critical for factual applications.</div>
+            <div class="bc-use">✅ Use for: Fact-checking apps, medical/legal assistants, anything high-stakes</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">SWE-Bench</div>
+              <div class="bc-category">Real-World Coding</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">50%+</span> Excellent · <span class="bce-mid">30–50%</span> Strong · <span class="bce-low">&lt;30%</span> Limited</div>
+            <div class="bc-desc">Real GitHub issues that need to be resolved. Tests whole-repo understanding, not toy problems. Far harder than HumanEval — the gold standard for agentic coding ability.</div>
+            <div class="bc-use">✅ Use for: Autonomous coding agents, CI/CD automation, code review</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">MMMU</div>
+              <div class="bc-category">Multimodal (Vision)</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">70%+</span> Excellent · <span class="bce-mid">55–70%</span> Strong · <span class="bce-low">&lt;55%</span> Limited</div>
+            <div class="bc-desc">College-level questions requiring image understanding — charts, diagrams, photos. Tests vision + reasoning together. Relevant for any model claiming multimodal capability.</div>
+            <div class="bc-use">✅ Use for: Document analysis, image captioning, visual QA</div>
+          </div>
+          <div class="bench-card">
+            <div class="bc-head">
+              <div class="bc-name">MT-Bench / Arena</div>
+              <div class="bc-category">Human Preference</div>
+            </div>
+            <div class="bc-score-example"><span class="bce-good">High ELO</span> Preferred by humans · Real usage signal</div>
+            <div class="bc-desc">Chatbot Arena uses real human votes to rank models via head-to-head battles. MT-Bench uses GPT-4 as a judge. Both measure what people actually prefer — helpfulness, coherence, tone.</div>
+            <div class="bc-use">✅ Use for: Chatbots, content creation, customer-facing applications</div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <div class="wb-icon">⚠</div>
+          <div>
+            <div class="wb-title">BENCHMARK GAMING: A Known Problem</div>
+            <div class="wb-body">Some model providers train specifically on benchmark test sets (data contamination), inflating scores. Always cross-reference multiple benchmarks and look for third-party evaluations. If a model aces MMLU but fails on real tasks — trust your own testing over the numbers.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Cost -->
+      <div class="learn-section" id="sec-cost">
+        <div class="sec-tag">04 / ECONOMICS</div>
+        <h2 class="sec-title">Cost: Input, Output, and the Hidden Expenses</h2>
+        <p class="sec-intro">API pricing is quoted per million tokens. But the real cost depends on your usage pattern — input-heavy vs output-heavy tasks have dramatically different economics.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card accent-orange">
+            <div class="cc-icon">📥</div>
+            <div class="cc-title">Input tokens</div>
+            <div class="cc-body">Everything you send to the model — your system prompt, conversation history, documents. Usually cheaper. A long system prompt sent on every request adds up fast.</div>
+          </div>
+          <div class="concept-card accent-orange">
+            <div class="cc-icon">📤</div>
+            <div class="cc-title">Output tokens</div>
+            <div class="cc-body">Everything the model generates. Always 3–5× more expensive per token than input. If you need long reports or code files, output cost dominates. Keep outputs focused.</div>
+          </div>
+          <div class="concept-card accent-orange">
+            <div class="cc-icon">💾</div>
+            <div class="cc-title">Caching</div>
+            <div class="cc-body">Some providers (Anthropic, OpenAI) offer prompt caching — sending the same system prompt repeatedly costs 80–90% less on cache hits. Huge savings for consistent workflows.</div>
+          </div>
+          <div class="concept-card accent-orange">
+            <div class="cc-icon">🏠</div>
+            <div class="cc-title">Self-hosting economics</div>
+            <div class="cc-body">Open-source models on your own GPU have zero per-token cost but fixed hardware cost. Break-even: ~$50K API spend/year justifies a ~$10K GPU setup. Calculate your volume first.</div>
+          </div>
+        </div>
+
+        <div class="cost-table-wrap">
+          <div class="ct2-title">TYPICAL COST RANGES (2025)</div>
+          <table class="cost-table">
+            <thead><tr><th>Tier</th><th>Input /1M tokens</th><th>Output /1M tokens</th><th>Examples</th><th>Best for</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tier ultra">Ultra</span></td><td style="color:var(--red)">$15–75</td><td style="color:var(--red)">$60–150</td><td>Claude Opus, GPT-4</td><td>Complex reasoning, high-stakes work</td></tr>
+              <tr><td><span class="tier premium">Premium</span></td><td style="color:var(--orange)">$2–5</td><td style="color:var(--orange)">$8–20</td><td>GPT-4o, Claude Sonnet, Gemini Pro</td><td>Production apps, balanced performance</td></tr>
+              <tr><td><span class="tier mid2">Mid-range</span></td><td style="color:var(--accent2)">$0.50–2</td><td style="color:var(--accent2)">$1.50–6</td><td>Mistral Large, Llama 405B API</td><td>High volume with decent quality</td></tr>
+              <tr><td><span class="tier budget">Budget</span></td><td style="color:var(--green)">$0.05–0.50</td><td style="color:var(--green)">$0.10–1</td><td>Llama 3.1 70B, Qwen2.5, DeepSeek V3</td><td>High-volume pipelines, experimentation</td></tr>
+              <tr><td><span class="tier free">Free / Self-hosted</span></td><td style="color:var(--green)">$0</td><td style="color:var(--green)">$0</td><td>Any open-source via Ollama/llama.cpp</td><td>Privacy, no rate limits, research</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 5: Open vs Closed -->
+      <div class="learn-section" id="sec-access">
+        <div class="sec-tag">05 / ACCESS</div>
+        <h2 class="sec-title">Open Source vs Closed: The Real Tradeoffs</h2>
+
+        <div class="vs-grid">
+          <div class="vs-col open">
+            <div class="vs-header">⊕ OPEN SOURCE</div>
+            <div class="vs-items">
+              <div class="vs-item pro">✓ Download & run locally — full privacy</div>
+              <div class="vs-item pro">✓ Fine-tune on your own data</div>
+              <div class="vs-item pro">✓ No rate limits, no API costs</div>
+              <div class="vs-item pro">✓ Inspect weights, understand behavior</div>
+              <div class="vs-item pro">✓ Community improvements & variants</div>
+              <div class="vs-item con">✗ Requires hardware to run larger models</div>
+              <div class="vs-item con">✗ No official support</div>
+              <div class="vs-item con">✗ Usually 1–2 generations behind frontier</div>
+            </div>
+            <div class="vs-examples">Llama 3, Mistral, Qwen, Falcon, DeepSeek, Phi</div>
+          </div>
+          <div class="vs-col closed">
+            <div class="vs-header">⊗ CLOSED / PROPRIETARY</div>
+            <div class="vs-items">
+              <div class="vs-item pro">✓ State-of-the-art performance</div>
+              <div class="vs-item pro">✓ Managed API, no infra needed</div>
+              <div class="vs-item pro">✓ Official support and SLAs</div>
+              <div class="vs-item pro">✓ Built-in safety features</div>
+              <div class="vs-item con">✗ Per-token cost at scale</div>
+              <div class="vs-item con">✗ Data goes to third-party servers</div>
+              <div class="vs-item con">✗ No fine-tuning on weights</div>
+              <div class="vs-item con">✗ Can be deprecated or changed anytime</div>
+            </div>
+            <div class="vs-examples">GPT-4, Claude, Gemini, Command R+</div>
+          </div>
+        </div>
+
+        <div class="license-box">
+          <div class="lb-title">⚖ LICENSE TYPES YOU'LL SEE ON HUGGINGFACE</div>
+          <div class="lic-grid">
+            <div class="lic-item"><span class="lic-tag apache">Apache 2.0</span><div>Most permissive. Commercial use OK, no restrictions. Best for production.</div></div>
+            <div class="lic-item"><span class="lic-tag mit">MIT</span><div>Extremely permissive. Use, modify, sell freely. Rare for large models.</div></div>
+            <div class="lic-item"><span class="lic-tag llama">Llama License</span><div>Meta's custom license. Free for most uses, but &gt;700M users requires Meta approval.</div></div>
+            <div class="lic-item"><span class="lic-tag cc">CC-BY 4.0</span><div>Attribution required. Commercial use allowed. Common for research models.</div></div>
+            <div class="lic-item"><span class="lic-tag ncsa">CC-NC</span><div>Non-commercial only. Can't use in products or for revenue generation.</div></div>
+            <div class="lic-item"><span class="lic-tag custom">Custom/Other</span><div>Read carefully. May restrict deployment, commercial use, or redistribution.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Quantization -->
+      <div class="learn-section" id="sec-quant">
+        <div class="sec-tag">06 / OPTIMIZATION</div>
+        <h2 class="sec-title">Quantization: Running Big Models on Small Hardware</h2>
+        <p class="sec-intro">Quantization reduces numerical precision to shrink models. A 70B model that normally needs 8 GPUs can run on one laptop with the right quantization.</p>
+
+        <div class="quant-grid">
+          <div class="quant-card">
+            <div class="qc-bits">FP32</div>
+            <div class="qc-name">Full Precision</div>
+            <div class="qc-size">4 bytes/param</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:100%;background:var(--red)"></div></div>
+            <div class="qc-desc">Research/training only. 7B model = 28GB. No practical inference use.</div>
+          </div>
+          <div class="quant-card">
+            <div class="qc-bits">FP16 / BF16</div>
+            <div class="qc-name">Half Precision</div>
+            <div class="qc-size">2 bytes/param</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:70%;background:var(--orange)"></div></div>
+            <div class="qc-desc">Standard inference. 7B = ~14GB. Great quality, needs decent GPU. Industry default for APIs.</div>
+          </div>
+          <div class="quant-card highlight">
+            <div class="qc-bits">Q8 (INT8)</div>
+            <div class="qc-name">8-bit Quant</div>
+            <div class="qc-size">1 byte/param</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:50%;background:var(--accent2)"></div></div>
+            <div class="qc-desc">~99% quality of FP16. 7B = ~7GB. Great balance. Works on most consumer GPUs.</div>
+          </div>
+          <div class="quant-card highlight">
+            <div class="qc-bits">Q4 (INT4)</div>
+            <div class="qc-name">4-bit Quant ⭐</div>
+            <div class="qc-size">0.5 bytes/param</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:30%;background:var(--green)"></div></div>
+            <div class="qc-desc">~97% quality. 7B = ~4GB. Runs on a laptop! This is the sweet spot for local use. Most GGUF files are Q4.</div>
+          </div>
+          <div class="quant-card">
+            <div class="qc-bits">Q2 / Q3</div>
+            <div class="qc-name">Aggressive Quant</div>
+            <div class="qc-size">0.25–0.375 bytes</div>
+            <div class="qc-bar"><div class="qcb-fill" style="width:15%;background:var(--muted)"></div></div>
+            <div class="qc-desc">Noticeable quality loss. Only for very constrained devices or experimentation.</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="ib-title">📁 FILE FORMAT GUIDE</div>
+          <div class="ib-grid">
+            <div class="ib-item"><span class="ib-tag gguf">GGUF</span><div>The standard format for local inference. Used by llama.cpp, Ollama, LM Studio. Q4_K_M is the recommended quantization for most people.</div></div>
+            <div class="ib-item"><span class="ib-tag safetensors">SafeTensors</span><div>Safe, fast loading format for Python/transformers. Used for server inference, fine-tuning. Cannot be exploited like pickle files.</div></div>
+            <div class="ib-item"><span class="ib-tag pytorch">PyTorch (.bin)</span><div>Legacy format. Functional but slower to load and has security risks. Prefer SafeTensors when available.</div></div>
+            <div class="ib-item"><span class="ib-tag awq">AWQ / GPTQ</span><div>Advanced quantization methods. Better quality than naive INT4 because they account for weight importance during quantization.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Playbook -->
+      <div class="learn-section" id="sec-playbook">
+        <div class="sec-tag">07 / STRATEGY</div>
+        <h2 class="sec-title">The Model Finder Playbook</h2>
+        <p class="sec-intro">A step-by-step decision framework used by ML engineers to pick the right model for any project.</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Define your task precisely</div>
+              <div class="step-body">Don't say "I need a language model." Say "I need to extract structured JSON from unstructured invoice PDFs, &lt;5s latency, under $0.01/request." Specificity unlocks the right search terms.</div>
+              <div class="step-tags">
+                <span class="stag">text generation?</span><span class="stag">summarization?</span><span class="stag">classification?</span><span class="stag">code generation?</span><span class="stag">RAG?</span><span class="stag">agents?</span>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Set your hard constraints first</div>
+              <div class="step-body">These are non-negotiables that eliminate candidates immediately. Write them down before looking at any model.</div>
+              <div class="constraint-grid">
+                <div class="cg-i"><div class="cgi-l">💰 Budget</div><div class="cgi-v">What's your max $/1M tokens or $/month?</div></div>
+                <div class="cg-i"><div class="cgi-l">🔒 Privacy</div><div class="cgi-v">Can data leave your servers? (eliminates APIs)</div></div>
+                <div class="cg-i"><div class="cgi-l">⚡ Latency</div><div class="cgi-v">Need &lt;1s? &lt;5s? Or batch is fine?</div></div>
+                <div class="cg-i"><div class="cgi-l">📏 Context</div><div class="cgi-v">How long are your inputs + outputs?</div></div>
+                <div class="cg-i"><div class="cgi-l">🌍 Languages</div><div class="cgi-v">Non-English? Many models are English-centric.</div></div>
+                <div class="cg-i"><div class="cgi-l">⚖ License</div><div class="cgi-v">Commercial product? Check license carefully.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Find candidates on HuggingFace</div>
+              <div class="step-body">Search with specific terms. Use the filters on this site! Good HF search strategies:</div>
+              <div class="search-tips">
+                <div class="st-item"><div class="sti-q">"llama-3 instruct"</div><div class="sti-d">Chat-tuned Llama 3 variants</div></div>
+                <div class="st-item"><div class="sti-q">"mistral 7b q4"</div><div class="sti-d">Quantized Mistral for local use</div></div>
+                <div class="st-item"><div class="sti-q">"code llama python"</div><div class="sti-d">Code-specialized models</div></div>
+                <div class="st-item"><div class="sti-q">"multilingual text-generation"</div><div class="sti-d">Non-English capable models</div></div>
+                <div class="st-item"><div class="sti-q">"gguf q4_k_m"</div><div class="sti-d">Ready-to-run local quant files</div></div>
+                <div class="st-item"><div class="sti-q">"medical bert fine-tuned"</div><div class="sti-d">Domain-specific fine-tunes</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-title">Read the model card</div>
+              <div class="step-body">The model card is the documentation on HuggingFace. A good model card includes: training data sources, evaluation benchmarks, known limitations, intended use cases, and license. Red flag: a model card with no benchmark numbers and vague claims.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <div class="step-title">Compare on YOUR data, not benchmarks</div>
+              <div class="step-body">Build a small eval set (20–50 examples) of real inputs from your use case. Score outputs manually or with GPT-4 as judge. A model that scores 85% on MMLU might score 60% on your specific domain — or vice versa. Your benchmark > their benchmark.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">06</div>
+            <div class="step-content">
+              <div class="step-title">Check community signals</div>
+              <div class="step-body">Downloads and likes on HuggingFace are leading indicators of real-world quality. Check the "Discussions" tab for known issues. Search Reddit r/LocalLLaMA for community reviews. Models with thousands of downloads and positive community discussion are usually safe bets.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">07</div>
+            <div class="step-content">
+              <div class="step-title">Start small, scale up only if needed</div>
+              <div class="step-body">Test the smallest model that might work. 7B → 13B → 70B → 405B. Each size increase multiplies cost and latency. You'll be surprised how capable a 7B model is for focused tasks when properly prompted. Reserve large models for genuinely complex reasoning tasks.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: Red Flags -->
+      <div class="learn-section" id="sec-redflags">
+        <div class="sec-tag">08 / WARNINGS</div>
+        <h2 class="sec-title">Red Flags: How to Spot a Bad Model</h2>
+
+        <div class="flags-grid">
+          <div class="flag-card">
+            <div class="fc-icon red">🚩</div>
+            <div class="fc-title">Only benchmarks shown are ones it aces</div>
+            <div class="fc-body">If a model card shows 5 benchmarks and wins all 5, they cherry-picked. Good evaluations include failures and comparisons with near competitors.</div>
+          </div>
+          <div class="flag-card">
+            <div class="fc-icon red">🚩</div>
+            <div class="fc-title">No training data disclosure</div>
+            <div class="fc-body">If the model card doesn't say what data it was trained on, you can't assess copyright risk, potential biases, or domain coverage. A major red flag for production use.</div>
+          </div>
+          <div class="flag-card">
+            <div class="fc-icon red">🚩</div>
+            <div class="fc-title">Vague parameter claims</div>
+            <div class="fc-body">"Equivalent to GPT-4" or "trained on more data" without specifics is marketing, not engineering. Look for exact parameter counts and training token counts.</div>
+          </div>
+          <div class="flag-card">
+            <div class="fc-icon red">🚩</div>
+            <div class="fc-title">Very new model, no community testing</div>
+            <div class="fc-body">Models released &lt;2 weeks ago haven't been stress-tested. Wait for community benchmarks on r/LocalLLaMA before betting a production system on it.</div>
+          </div>
+          <div class="flag-card">
+            <div class="fc-icon yellow">⚡</div>
+            <div class="fc-title">Benchmark scores suspiciously high</div>
+            <div class="fc-body">If a 3B model claims 95% MMLU — be skeptical. Either test set contamination, evaluation methodology differs from standard, or the numbers are wrong.</div>
+          </div>
+          <div class="flag-card">
+            <div class="fc-icon yellow">⚡</div>
+            <div class="fc-title">No "instruct" or "chat" variant</div>
+            <div class="fc-body">Base models complete text — they don't follow instructions. Always use an instruction-tuned variant (tagged "instruct", "chat", "RLHF") for conversational or task-following applications.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 9: Cheat Sheet -->
+      <div class="learn-section" id="sec-cheatsheet">
+        <div class="sec-tag">09 / REFERENCE</div>
+        <h2 class="sec-title">Quick Reference Cheat Sheet</h2>
+        <p class="sec-intro">Bookmark this — the essential lookup table for fast model decisions.</p>
+
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <div class="cheat-title">BY USE CASE</div>
+            <div class="cheat-rows">
+              <div class="cr"><div class="cr-task">💬 Chatbot / assistant</div><div class="cr-rec">Llama 3.1 70B, Mistral Large, GPT-4o mini</div></div>
+              <div class="cr"><div class="cr-task">💻 Code generation</div><div class="cr-rec">DeepSeek Coder, CodeLlama, Claude Sonnet</div></div>
+              <div class="cr"><div class="cr-task">🧮 Math / reasoning</div><div class="cr-rec">DeepSeek R1, QwQ, o1-mini</div></div>
+              <div class="cr"><div class="cr-task">📄 Long documents</div><div class="cr-rec">Gemini 1.5 Pro (1M ctx), Claude (200K ctx)</div></div>
+              <div class="cr"><div class="cr-task">🌍 Multilingual</div><div class="cr-rec">Qwen 2.5, mT5, BLOOM, Aya-101</div></div>
+              <div class="cr"><div class="cr-task">🖼 Vision + text</div><div class="cr-rec">LLaVA, Qwen-VL, GPT-4o, Gemini</div></div>
+              <div class="cr"><div class="cr-task">🔒 Privacy (local)</div><div class="cr-rec">Mistral 7B, Llama 3 8B, Phi-3 (via Ollama)</div></div>
+              <div class="cr"><div class="cr-task">⚗ Research / SOTA</div><div class="cr-rec">Claude Opus, GPT-4, Llama 3.1 405B</div></div>
+            </div>
+          </div>
+          <div class="cheat-card">
+            <div class="cheat-title">KEY METRICS AT A GLANCE</div>
+            <div class="cheat-rows">
+              <div class="cr"><div class="cr-task">Parameters</div><div class="cr-rec">Capacity. More = smarter (usually). Check if MoE.</div></div>
+              <div class="cr"><div class="cr-task">Context Window</div><div class="cr-rec">Working memory. Match to your longest input.</div></div>
+              <div class="cr"><div class="cr-task">MMLU</div><div class="cr-rec">General knowledge & reasoning. Aim &gt;85%.</div></div>
+              <div class="cr"><div class="cr-task">HumanEval</div><div class="cr-rec">Python code. Aim &gt;80% for code tasks.</div></div>
+              <div class="cr"><div class="cr-task">GSM8K</div><div class="cr-rec">Math reasoning. Aim &gt;90% for calculations.</div></div>
+              <div class="cr"><div class="cr-task">TruthfulQA</div><div class="cr-rec">Hallucination rate. Higher = more trustworthy.</div></div>
+              <div class="cr"><div class="cr-task">Downloads / Likes</div><div class="cr-rec">Community adoption signal. Higher = more tested.</div></div>
+              <div class="cr"><div class="cr-task">License</div><div class="cr-rec">Apache 2.0 / MIT = safe for commercial use.</div></div>
+            </div>
+          </div>
+          <div class="cheat-card">
+            <div class="cheat-title">TOOLS TO USE ALONGSIDE THIS SITE</div>
+            <div class="cheat-rows">
+              <div class="cr"><div class="cr-task">🏆 Chatbot Arena</div><div class="cr-rec">lmarena.ai — human preference rankings</div></div>
+              <div class="cr"><div class="cr-task">📊 Open LLM Leaderboard</div><div class="cr-rec">HuggingFace's official benchmark board</div></div>
+              <div class="cr"><div class="cr-task">🦙 Ollama</div><div class="cr-rec">ollama.ai — easiest local model runner</div></div>
+              <div class="cr"><div class="cr-task">🖥 LM Studio</div><div class="cr-rec">GUI for running GGUF models locally</div></div>
+              <div class="cr"><div class="cr-task">📡 OpenRouter</div><div class="cr-rec">openrouter.ai — compare APIs & costs</div></div>
+              <div class="cr"><div class="cr-task">💬 r/LocalLLaMA</div><div class="cr-rec">Reddit community — real-world reviews</div></div>
+              <div class="cr"><div class="cr-task">🔬 EleutherAI Eval</div><div class="cr-rec">lm-evaluation-harness — run your own evals</div></div>
+              <div class="cr"><div class="cr-task">📈 Artificial Analysis</div><div class="cr-rec">Speed/cost/quality benchmark dashboard</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="cbar" id="cbar">
+  <div class="cbl">SELECTED:</div>
+  <div class="scps" id="scps"></div>
+  <button class="btn" onclick="goCompare()">Compare →</button>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────
+let models = [];
+let selected = new Set();
+let debounce = null;
+let sortKey = 'downloads', sortAsc = false;
+let proxyIdx = 0;
+let enrichController = null;
+
+const PROXIES = [
+  u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+  u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  u => u,
+];
+
+function px(url) { return PROXIES[proxyIdx](url); }
+
+function setPx(i) {
+  proxyIdx = i;
+  [0,1,2].forEach(j => document.getElementById('px'+j).classList.toggle('a', j===i));
+  if (models.length || document.getElementById('sInput').value.trim()) doSearch();
+}
+
+// ── Key: extract params & context from multiple HF sources ─────────
+//  1. safetensors.total  (most reliable for params)
+//  2. config.json        (max_position_embeddings = context)
+//  3. model card metadata (parameter_count field)
+//  4. model name / tags  (regex fallback)
+
+async function enrichModel(m) {
+  const id = m.id;
+
+  // --- Parameters from safetensors (already in full API response) ---
+  // Done in normalize(); but also try config.json for context
+
+  try {
+    const configUrl = `https://huggingface.co/${id}/resolve/main/config.json`;
+    const resp = await fetch(px(configUrl), { signal: enrichController.signal });
+    if (resp.ok) {
+      const cfg = await resp.json();
+
+      // Context window — many different field names
+      const ctxFields = [
+        'max_position_embeddings',
+        'max_sequence_length',
+        'model_max_length',
+        'n_positions',
+        'seq_length',
+        'max_seq_len',
+        'context_window',
+        'sliding_window',
+        'rope_scaling.original_max_position_embeddings',
+      ];
+      for (const f of ctxFields) {
+        const val = getNestedVal(cfg, f);
+        if (val && typeof val === 'number' && val >= 512 && val <= 100000000) {
+          m.ctx = val; break;
+        }
+      }
+
+      // Parameters — from num_parameters or hidden_size * n_layer heuristic
+      if (cfg.num_parameters && !m.params) {
+        m.params = cfg.num_parameters;
+      }
+      // Compute approximate params if we have architecture info
+      if (!m.params && cfg.num_hidden_layers && cfg.hidden_size) {
+        m.params = estimateParams(cfg);
+      }
+
+      m.arch = cfg.architectures ? cfg.architectures[0] : null;
+      m.vocabSize = cfg.vocab_size || null;
+    }
+  } catch(e) {
+    if (e.name === 'AbortError') throw e;
+    // Silently skip config fetch errors
+  }
+
+  m.enriched = true;
+  return m;
+}
+
+function getNestedVal(obj, path) {
+  const parts = path.split('.');
+  let cur = obj;
+  for (const p of parts) {
+    if (cur == null || typeof cur !== 'object') return null;
+    cur = cur[p];
+  }
+  return cur;
+}
+
+function estimateParams(cfg) {
+  // Very rough heuristic: transformer params ≈ 12 * L * H^2
+  const L = cfg.num_hidden_layers || 0;
+  const H = cfg.hidden_size || 0;
+  const V = cfg.vocab_size || 32000;
+  if (!L || !H) return null;
+  const est = 12 * L * H * H + V * H;
+  return est;
+}
+
+// ── Normalize (first pass from API response) ───────────────────────
+function normalize(m) {
+  const id = m.modelId || m.id || '';
+  const tags = m.tags || [];
+  const lid = id.toLowerCase();
+
+  // Parameters: prefer safetensors total
+  let params = null, params_num = 0;
+  if (m.safetensors && m.safetensors.total) {
+    params = m.safetensors.total;
+    params_num = params;
+  }
+
+  // Context: scan tags first
+  let ctx = null;
+  for (const t of tags) {
+    const lo = t.toLowerCase();
+    // Patterns: "128k-context", "context-128k", "128k", "128000-context"
+    let mm;
+    if ((mm = lo.match(/(\d+\.?\d*)m.*(context|ctx|window)/)) || (mm = lo.match(/(context|ctx|window).(\d+\.?\d*)m/))) {
+      ctx = parseFloat(mm[1]||mm[2]) * 1000000; break;
+    }
+    if ((mm = lo.match(/(\d+)k.*(context|ctx|window)/)) || (mm = lo.match(/(context|ctx|window).(\d+)k/))) {
+      ctx = parseInt(mm[1]||mm[2]) * 1000; break;
+    }
+    if ((mm = lo.match(/^(\d{4,7})$/)) && parseInt(mm[1]) >= 1024) {
+      ctx = parseInt(mm[1]); break;
+    }
+  }
+  // Fallback: parse model name
+  if (!ctx) {
+    const ctxMap = [['10m',10000000],['1m',1000000],['200k',200000],['128k',128000],
+                    ['64k',64000],['32k',32000],['16k',16000],['8k',8000],['4k',4096]];
+    for (const [kw,v] of ctxMap) if (lid.includes(kw)) { ctx = v; break; }
+  }
+
+  // Parameter hints from model name
+  if (!params) {
+    const pm = id.match(/[-_](\d+\.?\d*)[bB][-_\.v]/)||id.match(/[-_](\d+\.?\d*)[bB]$/)||id.match(/(\d+\.?\d*)[bB]-instruct/i)||id.match(/(\d+\.?\d*)[bB]_/i)||id.match(/[-_](\d+\.?\d*)b/i);
+    if (pm) { params = parseFloat(pm[1]) * 1e9; params_num = params; }
+  }
+
+  const licTag = tags.find(t => t.startsWith('license:'));
+  const libTag = tags.find(t => ['transformers','pytorch','tensorflow','jax','gguf','mlx','llama.cpp'].includes(t.toLowerCase()));
+  const visTags = tags.filter(t =>
+    !t.startsWith('license:') && !t.startsWith('language:') &&
+    !['transformers','pytorch','tensorflow','jax','gguf','mlx','arxiv',
+      'autotrain','endpoints_compatible','text-generation-inference','region:us'].includes(t.toLowerCase()) &&
+    t.length < 35
+  ).slice(0, 7);
+
+  const parts = id.split('/');
+  return {
+    id, name: parts[parts.length-1], org: parts[0]||'—',
+    downloads: m.downloads||0, likes: m.likes||0,
+    params, params_num,
+    ctx,
+    license: licTag ? licTag.replace('license:','') : '—',
+    library: libTag || m.library_name || null,
+    pipeline: m.pipeline_tag||'—',
+    tags: visTags,
+    updated: m.lastModified ? new Date(m.lastModified).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—',
+    url: `https://huggingface.co/${id}`,
+    gated: !!m.gated,
+    enriched: false,
+    arch: null, vocabSize: null,
+  };
+}
+
+// ── Format ─────────────────────────────────────────────────────────
+function fmtP(n) {
+  if (!n) return null;
+  if (n >= 1e12) return (n/1e12).toFixed(2)+'T';
+  if (n >= 1e9)  return (n/1e9).toFixed(2)+'B';
+  if (n >= 1e6)  return (n/1e6).toFixed(0)+'M';
+  return String(n);
+}
+function fmtCtx(n) {
+  if (!n) return null;
+  if (n >= 1e6) return (n/1e6).toFixed(n%1e6===0?0:1)+'M';
+  return Math.round(n/1000)+'K';
+}
+function fmtD(n) {
+  if (!n) return '—';
+  if (n >= 1e9) return (n/1e9).toFixed(1)+'B';
+  if (n >= 1e6) return (n/1e6).toFixed(1)+'M';
+  if (n >= 1e3) return (n/1e3).toFixed(1)+'K';
+  return String(n);
+}
+function esc(s) { return String(s).replace(/'/g,"&#39;"); }
+
+// ── Search ─────────────────────────────────────────────────────────
+function onType() { clearTimeout(debounce); debounce = setTimeout(doSearch, 420); }
+
+async function doSearch() {
+  const q = document.getElementById('sInput').value.trim();
+  const pipe = document.getElementById('sPipe').value;
+  const sort = document.getElementById('sSort').value;
+  const lim  = parseInt(document.getElementById('sLim').value);
+  if (!q && !pipe) { resetView(); return; }
+
+  // Cancel any running enrichment
+  if (enrichController) enrichController.abort();
+  enrichController = new AbortController();
+
+  setLoading();
+  try {
+    let url = `https://huggingface.co/api/models?limit=${lim}&sort=${sort}&direction=-1&full=true`;
+    if (q)    url += `&search=${encodeURIComponent(q)}`;
+    if (pipe) url += `&pipeline_tag=${pipe}`;
+    const res = await fetch(px(url));
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.json();
+    models = raw.map(normalize);
+    applySort();
+
+    // Show initial results immediately
+    document.getElementById('sbar').style.display = 'flex';
+    document.getElementById('sN').textContent = models.length;
+    document.getElementById('sE').textContent = 0;
+    document.getElementById('sET').textContent = models.length;
+    document.getElementById('sQ').textContent = q||'(any)';
+    document.getElementById('sSel').textContent = selected.size;
+    document.getElementById('spn').classList.remove('on');
+    document.getElementById('ld').classList.add('on');
+    document.getElementById('sMeta').innerHTML =
+      `<span style="color:var(--hf)">LIVE</span> — ${models.length} models found · fetching parameters &amp; context...`;
+
+    renderAll();
+    document.getElementById('tMsg').style.display = 'none';
+    document.getElementById('tWrap').style.display = 'block';
+    document.getElementById('cMsg').style.display = 'none';
+    document.getElementById('cgrid').style.display = 'grid';
+
+    // Enrich in background
+    await enrichAll(models, q);
+
+  } catch(e) {
+    if (e.name === 'AbortError') return;
+    document.getElementById('spn').classList.remove('on');
+    const errHtml = `<div class="err"><strong>⚠ ${e.message}</strong><div class="hint">Try switching the proxy above. Or download this file and open it locally in your browser.</div></div>`;
+    document.getElementById('tMsg').innerHTML = errHtml;
+    document.getElementById('tMsg').style.display = '';
+    document.getElementById('tWrap').style.display = 'none';
+    document.getElementById('cMsg').innerHTML = errHtml;
+    document.getElementById('cMsg').style.display = '';
+    document.getElementById('cgrid').style.display = 'none';
+  }
+}
+
+async function enrichAll(snap, q) {
+  const bar = document.getElementById('enrichBar');
+  const fill = document.getElementById('enrichFill');
+  const label = document.getElementById('enrichLabel');
+  bar.classList.add('on');
+
+  let done = 0;
+  const total = snap.length;
+
+  // Batch fetch — 4 at a time to avoid hammering
+  const BATCH = 4;
+  for (let i = 0; i < snap.length; i += BATCH) {
+    if (enrichController.signal.aborted) break;
+    const batch = snap.slice(i, i + BATCH);
+    await Promise.all(batch.map(async (m) => {
+      try { await enrichModel(m); } catch(e) { if (e.name==='AbortError') throw e; m.enriched=true; }
+      done++;
+      fill.style.width = (done/total*100)+'%';
+      document.getElementById('sE').textContent = done;
+      // Re-render rows for this batch to show updated data
+      updateTableRows(batch);
+      updateCardItems(batch);
+    }));
+  }
+
+  bar.classList.remove('on');
+  fill.style.width = '0';
+  if (!enrichController.signal.aborted) {
+    document.getElementById('sMeta').innerHTML =
+      `<span style="color:var(--hf)">LIVE</span> — ${snap.length} models · parameters &amp; context loaded · click rows to select`;
+    label.textContent = 'Fetching parameters & context windows...';
+  }
+}
+
+function setLoading() {
+  document.getElementById('spn').classList.add('on');
+  document.getElementById('ld').classList.remove('on');
+  document.getElementById('sMeta').textContent = 'Fetching from HuggingFace...';
+  document.getElementById('enrichBar').classList.remove('on');
+  const h = `<div class="state"><span class="ico" style="animation:spin .9s linear infinite;display:inline-block">⟳</span><div class="msg">Searching HuggingFace...</div></div>`;
+  document.getElementById('tMsg').innerHTML = h; document.getElementById('tMsg').style.display='';
+  document.getElementById('tWrap').style.display='none';
+  document.getElementById('cMsg').innerHTML = h; document.getElementById('cMsg').style.display='';
+  document.getElementById('cgrid').style.display='none';
+}
+
+function resetView() {
+  if (enrichController) enrichController.abort();
+  models = [];
+  document.getElementById('ld').classList.remove('on');
+  document.getElementById('sbar').style.display='none';
+  document.getElementById('enrichBar').classList.remove('on');
+  document.getElementById('sMeta').textContent='Type a model name to search HuggingFace in real-time';
+  const h=`<div class="state"><span class="ico">🤗</span><div class="msg">Search any model above</div><div class="sub">Parameters &amp; context fetched automatically</div></div>`;
+  document.getElementById('tMsg').innerHTML=h; document.getElementById('tMsg').style.display='';
+  document.getElementById('tWrap').style.display='none';
+  document.getElementById('cMsg').innerHTML=h; document.getElementById('cMsg').style.display='';
+  document.getElementById('cgrid').style.display='none';
+}
+
+// ── Render ─────────────────────────────────────────────────────────
+function renderAll() { renderTable(); renderCards(); }
+
+function rowHTML(m, i) {
+  const sel = selected.has(m.id);
+  const pStr = fmtP(m.params);
+  const cStr = fmtCtx(m.ctx);
+  return `<tr id="tr-${CSS.escape(m.id)}" class="${sel?'sel':''} fu" style="animation-delay:${Math.min(i*.016,.3)}s" onclick="togSel('${esc(m.id)}',event)">
+    <td><input type="checkbox" ${sel?'checked':''} style="accent-color:var(--accent)" onclick="togSel('${esc(m.id)}',event)"></td>
+    <td>
+      <div class="mn">${m.name}</div>
+      <div class="mo">${m.org}</div>
+      <span class="hp">🤗 HF</span>${m.gated?'<span class="gp">GATED</span>':''}
+      ${m.arch?`<div style="font-size:9px;color:var(--muted);margin-top:2px">${m.arch}</div>`:''}
+    </td>
+    <td style="color:var(--green)">${fmtD(m.downloads)}</td>
+    <td style="color:var(--orange)">♥ ${fmtD(m.likes)}</td>
+    <td>${pStr?`<span class="pc">${pStr}</span>`:(m.enriched?'<span style="color:var(--muted);font-size:10px">N/A</span>':'<span class="loading-cell">…</span>')}</td>
+    <td>${cStr?`<span class="ctxc">${cStr}</span>`:(m.enriched?'<span style="color:var(--muted);font-size:10px">N/A</span>':'<span class="loading-cell">…</span>')}</td>
+    <td style="color:var(--muted);font-size:10px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.license}</td>
+    <td><span class="ppc">${m.pipeline}</span></td>
+    <td style="color:var(--muted)">${m.library||'—'}</td>
+    <td style="color:var(--muted);font-size:10px;white-space:nowrap">${m.updated}</td>
+    <td><a href="${m.url}" target="_blank" onclick="event.stopPropagation()" style="color:var(--hf);font-size:10px;text-decoration:none">🤗</a></td>
+  </tr>`;
+}
+
+function cardHTML(m, i) {
+  const sel = selected.has(m.id);
+  const pStr = fmtP(m.params);
+  const cStr = fmtCtx(m.ctx);
+  const loading = `<span style="color:var(--muted);font-size:10px;opacity:.6">loading…</span>`;
+  const na = `<span style="color:var(--muted);font-size:11px">N/A</span>`;
+  return `<div id="cd-${CSS.escape(m.id)}" class="mcard ${sel?'sel':''} fu" style="animation-delay:${Math.min(i*.022,.36)}s" onclick="togSel('${esc(m.id)}',event)">
+    <div class="ch">
+      <div>
+        <div class="mn" style="font-size:15px">${m.name}</div>
+        <div class="mo">${m.org}</div>
+        ${m.arch?`<div style="font-size:9px;color:var(--muted);margin-top:2px">${m.arch}</div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+        <span class="hp">🤗 HF</span>${m.gated?'<span class="gp">GATED</span>':''}
+      </div>
+    </div>
+    <div class="cmet">
+      <div class="ci"><div class="cl">Parameters</div><div class="cv" style="color:var(--green)">${pStr?`<span class="pc">${pStr}</span>`:(m.enriched?na:loading)}</div></div>
+      <div class="ci"><div class="cl">Context Window</div><div class="cv" style="color:var(--blue)">${cStr?`<span class="ctxc">${cStr}</span>`:(m.enriched?na:loading)}</div></div>
+      <div class="ci"><div class="cl">Downloads</div><div class="cv" style="color:var(--green)">${fmtD(m.downloads)}</div></div>
+      <div class="ci"><div class="cl">Likes</div><div class="cv" style="color:var(--orange)">♥ ${fmtD(m.likes)}</div></div>
+      <div class="ci"><div class="cl">Pipeline</div><div class="cv" style="font-size:11px;color:var(--accent)">${m.pipeline}</div></div>
+      <div class="ci"><div class="cl">License</div><div class="cv" style="font-size:11px;color:var(--muted)">${m.license}</div></div>
+    </div>
+    ${m.tags.length?`<div class="ctags">${m.tags.slice(0,5).map(t=>`<span class="tc">${t}</span>`).join('')}</div>`:''}
+    <a class="hfl" href="${m.url}" target="_blank" onclick="event.stopPropagation()">🤗 View on HuggingFace →</a>
+  </div>`;
+}
+
+function renderTable() {
+  document.getElementById('tbody').innerHTML = models.map((m,i) => rowHTML(m,i)).join('');
+}
+function renderCards() {
+  document.getElementById('cgrid').innerHTML = models.map((m,i) => cardHTML(m,i)).join('');
+}
+
+// Update only specific rows/cards (during enrichment)
+function updateTableRows(batch) {
+  for (const m of batch) {
+    const tr = document.getElementById('tr-'+CSS.escape(m.id));
+    if (!tr) continue;
+    const idx = models.indexOf(m);
+    const tmp = document.createElement('tbody');
+    tmp.innerHTML = rowHTML(m, idx);
+    tr.replaceWith(tmp.firstElementChild);
+  }
+}
+function updateCardItems(batch) {
+  for (const m of batch) {
+    const card = document.getElementById('cd-'+CSS.escape(m.id));
+    if (!card) continue;
+    const idx = models.indexOf(m);
+    const tmp = document.createElement('div');
+    tmp.innerHTML = cardHTML(m, idx);
+    card.replaceWith(tmp.firstElementChild);
+  }
+}
+
+// ── Selection ──────────────────────────────────────────────────────
+function togSel(id, e) {
+  if (e) e.stopPropagation();
+  if (selected.has(id)) selected.delete(id);
+  else {
+    if (selected.size >= 4) { alert('Max 4 models for comparison'); return; }
+    selected.add(id);
+  }
+  updateSelBar();
+  renderAll();
+  if (document.getElementById('sbar').style.display !== 'none')
+    document.getElementById('sSel').textContent = selected.size;
+}
+
+function updateSelBar() {
+  const n = selected.size;
+  const btn = document.getElementById('cmpBtn');
+  btn.textContent = `Compare (${n})`; btn.disabled = n < 2;
+  const bar = document.getElementById('cbar');
+  if (n > 0) {
+    bar.classList.add('on');
+    document.getElementById('scps').innerHTML = [...selected].map(id => {
+      const m = models.find(x=>x.id===id);
+      const nm = m ? m.name : id.split('/').pop();
+      return `<div class="scp">${nm} <button onclick="togSel('${esc(id)}')">×</button></div>`;
+    }).join('');
+  } else bar.classList.remove('on');
+}
+
+function clearAll() {
+  selected.clear(); updateSelBar(); renderAll();
+  document.getElementById('tCp').style.display = 'none';
+  if (document.getElementById('vCompare').classList.contains('active'))
+    sw('Table', document.getElementById('tT'));
+}
+
+// ── Sort ───────────────────────────────────────────────────────────
+function srt(k) {
+  if (sortKey===k) sortAsc=!sortAsc; else { sortKey=k; sortAsc=false; }
+  applySort(); renderAll();
+}
+function applySort() {
+  models.sort((a,b) => {
+    const av=a[sortKey]||0, bv=b[sortKey]||0;
+    if (typeof av==='string') return sortAsc?av.localeCompare(bv):bv.localeCompare(av);
+    return sortAsc?av-bv:bv-av;
+  });
+}
+
+// ── Views ──────────────────────────────────────────────────────────
+function sw(name, btn) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('v'+name).classList.add('active');
+  btn.classList.add('active');
+  // Hide search area and stats when in Learn mode
+  const isLearn = name === 'Learn';
+  document.querySelector('.sa').style.display = isLearn ? 'none' : '';
+  document.getElementById('sbar').style.display = (isLearn || !models.length) ? 'none' : 'flex';
+}
+
+function goCompare() {
+  if (selected.size < 2) return;
+  document.getElementById('tCp').style.display = '';
+  sw('Compare', document.getElementById('tCp'));
+  renderCompare();
+}
+
+function renderCompare() {
+  const ms = [...selected].map(id=>models.find(m=>m.id===id)).filter(Boolean);
+  const rows = [
+    { l:'Full ID',        f: m=>`<span style="font-size:10px;word-break:break-all">${m.id}</span>` },
+    { l:'Architecture',   f: m=>m.arch||'—' },
+    { l:'Pipeline',       f: m=>m.pipeline },
+    { l:'Parameters',     f: m=>fmtP(m.params)||'—', n: m=>m.params||0 },
+    { l:'Context Window', f: m=>m.ctx?(fmtCtx(m.ctx)+' tokens'):'—', n: m=>m.ctx||0 },
+    { l:'Vocab Size',     f: m=>m.vocabSize?m.vocabSize.toLocaleString():'—', n: m=>m.vocabSize||0 },
+    { l:'Downloads',      f: m=>fmtD(m.downloads), n: m=>m.downloads },
+    { l:'Likes',          f: m=>`♥ ${fmtD(m.likes)}`, n: m=>m.likes },
+    { l:'License',        f: m=>m.license },
+    { l:'Library',        f: m=>m.library||'—' },
+    { l:'Gated',          f: m=>m.gated?'🔒 Yes':'✓ No' },
+    { l:'Last Updated',   f: m=>m.updated },
+    { l:'Tags',           f: m=>`<div style="display:flex;gap:3px;flex-wrap:wrap">${m.tags.slice(0,5).map(t=>`<span class="tc">${t}</span>`).join('')}</div>` },
+    { l:'HuggingFace',    f: m=>`<a href="${m.url}" target="_blank" style="color:var(--hf);font-size:10px;text-decoration:none">🤗 Open →</a>` },
+  ];
+
+  let html = `<div style="margin-bottom:18px">
+    <h2 style="font-family:Syne;font-size:22px;font-weight:800">Comparison</h2>
+    <p style="color:var(--muted);font-size:11px;margin-top:4px">${ms.map(m=>m.name).join(' · ')}</p>
+  </div>
+  <div class="cvw"><table class="cvt">
+    <thead><tr>
+      <th class="rl">METRIC</th>
+      ${ms.map(m=>`<th><div>${m.name}</div><div style="font-size:10px;color:var(--muted);font-weight:400;margin-top:2px">${m.org}</div></th>`).join('')}
+    </tr></thead><tbody>`;
+
+  rows.forEach(row => {
+    let win=-1;
+    if (row.n) {
+      const ns=ms.map(m=>row.n(m)), mx=Math.max(...ns);
+      if (mx>0 && ns.filter(v=>v===mx).length===1) win=ns.indexOf(mx);
+    }
+    html += `<tr><td class="rl">${row.l}</td>${ms.map((m,i)=>`<td class="${i===win?'win':''}">${row.f(m)}${i===win?' ★':''}</td>`).join('')}</tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+  document.getElementById('cpContent').innerHTML = html;
+}
+</script>
+</body>
+</html>
